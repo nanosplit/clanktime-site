@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clanktime: coming soon</title>
+<meta name="description" content="Clanktime drafts your timesheet from the work you already did.">
+<link rel="canonical" href="https://clanktime.com/">
+<meta name="theme-color" content="#0f6b5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b4a40" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clanktime.com/">
+<meta property="og:title" content="Clanktime: coming soon">
+<meta property="og:description" content="If you clanked it, you can bank it. Clanktime drafts your timesheet from the work you already did.">
+<meta property="og:image" content="https://clanktime.com/og-tagline.png">
+<meta property="og:image:alt" content="The Clanktime robot logo and the words: If you clanked it, you can bank it. Clanktime, coming soon.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { color-scheme: light dark; --field: light-dark(#0f6b5c, #0b4a40); }
+body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 3rem max(5vw, 1.25rem); display: grid; align-content: center; justify-items: center; text-align: center; background: var(--field); color: #fff; font: 1.2rem/1.55 "Schibsted Grotesk", system-ui, "Segoe UI", sans-serif; }
+svg { width: 9rem; height: 9rem; }
+h1 { margin: 1.5rem 0 0; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+p { margin: .9rem auto 0; max-width: 34rem; text-wrap: balance; color: #e2f0ec; }
+.motto { max-width: none; color: #fff; font-size: clamp(1.3rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.35; }
+.motto + p { margin-top: 1.6rem; }
+a { color: #fff; text-underline-offset: 3px; }
+form { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; margin-top: 2.5rem; font-size: 1rem; color: #e2f0ec; }
+form[hidden] { display: none; }
+.opening main { visibility: hidden; animation: show 0s 1s forwards; } /* no flash of this page on a reload */
+@keyframes show { to { visibility: visible; } }
+input, button { font: inherit; padding: .5rem .75rem; border: 1px solid rgb(255 255 255 / .55); border-radius: 9px; background: none; color: #fff; }
+input { width: 7rem; text-align: center; letter-spacing: .12em; }
+button { cursor: pointer; font-weight: 700; }
+button:hover { background: rgb(255 255 255 / .12); }
+button:disabled { cursor: default; opacity: .7; }
+form p { flex-basis: 100%; min-height: 1.55em; margin: 0; }
+:focus-visible { outline: 3px solid #f0b840; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M46.3 7.2L45.1 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.8 46.3L54.7 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 46.3L9.3 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 7.2L18.9 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 29.6L57.8 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><path d="M26.5 29.6L6.2 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(34.1 38.5) rotate(-7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><g transform="translate(29.9 38.5) rotate(7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><path d="M37 28.2L54.1 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><path d="M27 28.2L9.9 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><g transform="translate(36.2 37.5) rotate(-33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><g transform="translate(27.8 37.5) rotate(33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><path d="M32 12.5V8.5" fill="none" stroke="var(--field)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="7.9" r="2.1" fill="#58c2ae"/><rect x="24.5" y="11.3" width="15" height="11" rx="3.2" fill="var(--field)"/><circle cx="28.8" cy="16.8" r="1.9" fill="#fff"/><circle cx="35.2" cy="16.8" r="1.9" fill="#fff"/><rect x="29.8" y="21.5" width="4.4" height="4" rx="0" fill="var(--field)"/><path d="M27.3 24.3h9.4a3 3 0 0 1 3 3.1L38.9 39a2.6 2.6 0 0 1-2.6 2.4h-8.6a2.6 2.6 0 0 1-2.6-2.4L24.3 27.4a3 3 0 0 1 3-3.1z" fill="var(--field)" fill-rule="evenodd"/></svg>
+  <h1>If you clanked it, you can bank it.</h1>
+  <p class="motto">An honest day’s work for an honest day’s pay, honestly counted.</p>
+  <p>Clanktime drafts your timesheet from the work you already did. <strong>Coming soon.</strong></p>
+  <p>Questions? Write to <a href="mailto:support@clanktime.com">support@clanktime.com</a></p>
+  <p>Made by <a href="https://mpulsedesign.com/">mPulse Design</a></p>
+  <form id="pin" hidden>
+    <label for="digits">Have a PIN?</label>
+    <input id="digits" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="12" required aria-describedby="said">
+    <button>Open</button>
+    <p id="said" role="status"></p>
+  </form>
+</main>
+<script>
+// The full site is in full.bin, encrypted with a key made from the PIN. Making
+// the key is slow on purpose, so that trying many PINs is too.
+{
+  const form = document.getElementById('pin'), digits = document.getElementById('digits');
+  const said = document.getElementById('said'), button = form.querySelector('button');
+  const store = { // a browser can refuse storage; then the PIN is asked for again
+    get() { try { return sessionStorage.getItem('site-key'); } catch { return null; } },
+    set(v) { try { v ? sessionStorage.setItem('site-key', v) : sessionStorage.removeItem('site-key'); } catch {} },
+  };
+  let file;
+  const load = () => file ??= fetch('full.bin').then((r) => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))).catch((e) => { file = null; throw e; });
+  const makeKey = async (pin, salt) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 10_000_000 },
+    await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']), 256));
+  const unlock = async (raw, data) => new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) },
+    await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), data.slice(28)));
+  const show = (page) => {
+    document.open();
+    document.write(page);
+    document.close();
+    document.documentElement.classList.remove('opening');
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  };
+
+  form.hidden = !window.crypto?.subtle;
+  digits.onfocus = () => load().catch(() => {});
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    said.textContent = 'Opening…';
+    let data, raw, page;
+    try {
+      data = await load();
+      raw = await makeKey(digits.value.replace(/\D/g, ''), data.slice(0, 16));
+    } catch {
+      said.textContent = 'That did not load. Check your connection and try again.';
+      button.disabled = false;
+      return;
+    }
+    try { page = await unlock(raw, data); } catch {
+      said.textContent = 'That PIN did not work. Check it and try again.';
+      button.disabled = false;
+      digits.select();
+      return;
+    }
+    store.set(btoa(String.fromCharCode(...raw)));
+    show(page);
+  };
+
+  const kept = store.get();
+  if (kept && !form.hidden) {
+    document.documentElement.classList.add('opening');
+    said.textContent = 'Opening…';
+    load().then((data) => unlock(Uint8Array.from(atob(kept), (c) => c.charCodeAt(0)), data)).then(show, () => {
+      if (file) store.set(null); // the PIN has changed
+      document.documentElement.classList.remove('opening');
+      said.textContent = '';
+    });
+  }
+}
+</script>
+</body>
+</html>
