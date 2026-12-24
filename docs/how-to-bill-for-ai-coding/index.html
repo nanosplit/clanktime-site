@@ -240,6 +240,11 @@ footer li { margin: 0; }
   .after a { display: inline-block; padding: .65rem 0; margin: -.65rem 0; }
 }
 @media (max-width: 560px) {
+  nav { gap: .5rem; }
+  nav > * { flex: none; }
+  nav .name { gap: .45rem; }
+  nav svg { width: 2.2rem; height: 2.2rem; }
+  nav .go, nav button { padding-left: .8rem; padding-right: .8rem; }
   /* a table too wide for a phone: one block for each row */
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stack, .stack caption, .stack tbody { display: block; }
@@ -250,6 +255,7 @@ footer li { margin: 0; }
   .stack tbody td:not(:last-child) { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--quiet); }
   .stack tbody td:not(:last-child)::before { content: attr(data-label); }
 }
+@media (max-width: 370px) { nav svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Added to the home page's styles on every other page. */
 .top.short { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
@@ -337,7 +343,6 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
   .tool .own > summary { display: list-item; padding: .8rem 0; font-size: 1.15rem; border-top: 1px solid var(--line); }
   .tool .drop .wide-only { display: none; }
 }
-@media (max-width: 360px) { nav .go { padding-left: .8rem; padding-right: .8rem; } nav { gap: .4rem; } nav .name { gap: .35rem; } }
 @media (hover: none) and (pointer: coarse) { .tool .drop .by-hand { display: none; } } /* nothing to drag with */
 @media (max-width: 760px) { .tool .pick { grid-template-columns: minmax(0, 1fr); } .tool .sheet { font-size: .95rem; } .tool .sheet :is(th, td):nth-child(3) { display: none; } }
 </style>
