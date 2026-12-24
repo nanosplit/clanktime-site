@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code time tracking: free hours calculator</title>
+<meta name="description" content="See your hours in Claude Code by project and by day, from the session files already on your computer. Free, no sign-up, and nothing is uploaded.">
+<link rel="canonical" href="https://clanktime.com/claude-code-time-tracking/">
+<meta name="theme-color" content="#0f6b5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b4a40" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clanktime">
+<meta property="og:url" content="https://clanktime.com/claude-code-time-tracking/">
+<meta property="og:title" content="How many hours did you spend in Claude Code?">
+<meta property="og:description" content="See your hours in Claude Code by project and by day, from the session files already on your computer. Free, no sign-up, and nothing is uploaded.">
+<meta property="og:image" content="https://clanktime.com/og/claude-code-time-tracking.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How many hours did you spend in Claude Code?">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"name": "How many hours did you spend in Claude Code?", "description": "See your hours in Claude Code by project and by day, from the session files already on your computer. Free, no sign-up, and nothing is uploaded.", "url": "https://clanktime.com/claude-code-time-tracking/", "publisher": {"@type": "Organization", "name": "Clanktime", "url": "https://clanktime.com/", "logo": "https://clanktime.com/apple-touch-icon.png", "parentOrganization": {"@type": "Organization", "name": "mPulse Design, LLC", "url": "https://mpulsedesign.com/"}}, "@type": "WebApplication", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Clanktime", "item": "https://clanktime.com/"}, {"@type": "ListItem", "position": 2, "name": "How many hours did you spend in Claude Code?", "item": "https://clanktime.com/claude-code-time-tracking/"}]}]}</script>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #151817); --ink: light-dark(#14201d, #e8ecea); --quiet: light-dark(#52605c, #a3afab); --line: light-dark(#d8dfdc, #333a38);
+  --field: light-dark(#0f6b5c, #0b4a40); --tint: light-dark(#e6f1ee, #1b2b27); --link: light-dark(#0f6b5c, #58c2ae);
+  --focus: light-dark(#e09a12, #f0b840);
+  /* the colors the app gives these clients in the pictures */
+  --a: light-dark(#0f8a75, #1fa58c); --b: light-dark(#f47230, #e76624); --c: light-dark(#257de0, #338ced);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 "Schibsted Grotesk", system-ui, "Segoe UI", sans-serif; overflow-x: clip; }
+.band { padding: clamp(2.75rem, 6vw, 5.5rem) max(5vw, 1.25rem); }
+.in { max-width: 70rem; margin: 0 auto; }
+h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.35rem, 6.2vw, 4.1rem); font-weight: 800; max-width: 15ch; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 750; }
+h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0; }
+p { margin: .9rem 0 0; max-width: 62ch; }
+a { color: var(--link); text-underline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+.quiet { color: var(--quiet); }
+.small { font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 3; padding: .7rem 1.1rem; border-radius: 9px; background: #fff; color: #0b4a40; font-weight: 700; }
+.skip:focus { top: .5rem; }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--field); color: #fff; padding: .6rem max(5vw, 1.25rem); }
+nav { display: flex; align-items: center; gap: 1.5rem; }
+nav a { color: #fff; text-decoration: none; padding: .6rem 0; white-space: nowrap; }
+nav a:hover { text-decoration: underline; }
+nav .name { display: flex; align-items: center; gap: .6rem; padding: 0; font-weight: 800; font-size: 1.25rem; margin-right: auto; }
+nav svg { width: 2.5rem; height: 2.5rem; }
+nav .go { background: #fff; color: #0b4a40; font-weight: 700; padding: .6rem 1.1rem; border-radius: 9px; }
+nav .go:hover { background: #e6f1ee; text-decoration: none; }
+.top { background: var(--field); color: #fff; padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: clamp(9rem, 24vw, 19rem); }
+.top p { font-size: 1.2rem; max-width: 40rem; color: #e2f0ec; }
+.top a:not(.button) { color: #fff; }
+.top .small { font-size: .95rem; }
+
+.shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 18px 50px rgb(6 40 34 / .22); }
+.lead { margin-top: calc(-1 * clamp(8rem, 22vw, 17.5rem)); padding: 0 max(5vw, 1.25rem); }
+.lead p { margin-top: .9rem; }
+.works { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: .8rem 1.75rem; margin: 2.5rem 0 0; }
+.works dt { color: var(--quiet); }
+.works dd { margin: 0; }
+.works ul { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 1.1rem; }
+.works li { margin: 0; }
+
+.day { margin-top: 2.25rem; }
+.lane { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.25rem; align-items: center; margin-bottom: .9rem; }
+.track { position: relative; height: 3.4rem; background: var(--tint); border-radius: 6px; overflow: hidden; }
+.track i { position: absolute; top: 0; bottom: 0; }
+.track.what i { top: 22%; bottom: 22%; width: 3px; border-radius: 2px; }
+.track.what .meet, .key .meet { border: 2px solid var(--k); border-radius: 4px; background: color-mix(in srgb, var(--k) 30%, transparent) !important; }
+#counted i { box-shadow: .5px 0 var(--k); } /* no hairlines between blocks */
+#counted, .key .not { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--quiet) 35%, transparent) 5px 6.5px), var(--tint); }
+.key { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 0 0 .4rem; padding: 0; list-style: none; font-size: .9rem; color: var(--quiet); }
+.key li { display: flex; align-items: center; gap: .5rem; margin: 0; }
+.key i { width: 1.6rem; height: 1rem; border-radius: 3px; }
+.key .tick { width: 3px; height: 1.2rem; background: var(--quiet); }
+.limit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.75rem 0 0; padding: 0; border: 0; }
+.limit legend { float: left; padding: 0; margin-right: .75rem; }
+.limit label { display: flex; align-items: center; gap: .45rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.limit label:has(:checked) { border-color: var(--link); background: var(--tint); font-weight: 700; }
+.limit input { margin: 0; accent-color: var(--link); }
+.hours { position: relative; height: 1.4rem; font-size: .875rem; color: var(--quiet); grid-column: 2; }
+.hours span { position: absolute; }
+.hours span:last-child { right: 0; }
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.sum b { display: block; font-size: 1.9rem; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sum li::before { content: ""; display: block; width: 2.75rem; height: .5rem; border-radius: 3px; background: var(--k); margin-bottom: .55rem; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.pair + .pair { margin-top: clamp(3rem, 7vw, 6rem); }
+.pair.flip > :first-child { order: 2; }
+.pair.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.pair .shot { box-shadow: none; max-width: 44rem; }
+.motto { font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+.bill { width: 100%; max-width: 27rem; margin-top: 1.6rem; border-collapse: collapse; }
+.bill caption { text-align: left; font-size: .9rem; color: var(--quiet); padding-bottom: .5rem; }
+.bill th, .bill td { padding: .6rem 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
+.bill th { text-align: left; }
+.bill td:nth-child(2) { color: var(--quiet); padding: 0 .8rem; white-space: nowrap; }
+.bill .ai > * { font-weight: 700; color: var(--link); }
+.bill tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; font-size: 1.15rem; }
+
+.soon-tag { display: inline-block; margin: 0 0 .9rem; padding: .25rem .7rem; border: 1px solid var(--link); border-radius: 9px; color: var(--link); font-size: .9rem; font-weight: 700; }
+.chat { padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 12px; }
+.chat p { margin: 0; }
+.chat .you { width: fit-content; max-width: 88%; margin: 0 0 1.2rem auto; padding: .7rem 1rem; border-radius: 12px; background: var(--tint); font-weight: 700; }
+.chat * + .you { margin-top: 1.8rem; }
+.chat .bill { margin: .9rem 0 0; max-width: none; }
+.chat .bill td:nth-child(2) { color: inherit; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 3rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.asks li { margin: 0; padding: .8rem 0; border-top: 1px solid var(--line); font-weight: 700; }
+.sheet { width: 100%; border-collapse: collapse; }
+.sheet caption { padding-bottom: .7rem; text-align: left; font-weight: 700; }
+.sheet th, .sheet td { padding: .65rem .8rem .65rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
+.sheet thead th { border: 0; font-size: .9rem; color: var(--quiet); }
+.sheet .num { padding: .65rem 0 .65rem .8rem; text-align: right; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+
+.private { background: var(--tint); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 3.5rem; margin-top: 2rem; }
+.cols p { margin-top: .5rem; }
+.never { padding: 1.4rem 1.5rem; border-radius: 12px; background: var(--field); color: #fff; }
+.never ul { margin: .8rem 0 0; padding-left: 1.2rem; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+.guide { padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 5.5rem; }
+.guide ol { margin-top: 1.25rem; }
+.warning { max-width: 21rem; margin: .8rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: light-dark(#f3f5f4, #232928); font: .875rem/1.4 system-ui, "Segoe UI", sans-serif; }
+.warning b { display: block; font-size: 1rem; }
+.warning p { margin: .4rem 0 0; }
+.warning div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .9rem; }
+.warning div:first-child { margin-top: 0; }
+.warning span { padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.warning .press { outline: 3px solid var(--focus); outline-offset: 2px; }
+.warning.blue { border-radius: 0; border-color: #0a5a9c; background: #0a5a9c; color: #fff; }
+.warning.blue span { border-color: #fff; border-radius: 0; background: none; }
+.warning.blue u { display: inline-block; margin: .3rem 0 0 .2rem; border-radius: 1px; }
+.warning.blue div { justify-content: flex-end; }
+.faq { max-width: 50rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 1rem 0; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.faq p { margin: 0 0 1rem; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+ol { margin: .8rem 0 0; padding-left: 1.35rem; }
+li { margin: .45rem 0; }
+.after { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.after ol { max-width: 62ch; }
+footer { background: var(--field); color: #e2f0ec; }
+footer.band { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+footer p:first-child { margin-top: 0; }
+footer a { display: inline-block; padding: .6rem 0; color: #fff; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.2rem 0 .6rem; padding: 0; list-style: none; }
+footer li { margin: 0; }
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 2.25rem 0 0; }
+.plan { padding: 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
+.plan.main { border: 2px solid var(--link); }
+.plan .cost { margin-top: .9rem; line-height: 1.35; }
+.plan .cost b { display: block; font-size: 1.9rem; line-height: 1.15; font-weight: 800; }
+.plan .who { margin-top: .6rem; }
+@media (min-width: 1001px) { .plan .cost { min-height: 5.1rem; } .plan .who { min-height: 4.7em; } }
+.buy { margin-top: 1.1rem; }
+.buy fieldset { margin: 0; padding: 0; border: 0; }
+.buy legend { padding: 0; font-weight: 700; }
+.buy label { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.buy label:has(:checked) { border-color: var(--link); background: var(--tint); font-weight: 700; }
+.buy input { margin: 0; accent-color: var(--link); }
+.buy button { width: 100%; margin-top: .8rem; padding: .75rem 1rem; border: 0; border-radius: 9px; background: var(--field); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.buy button:hover { filter: brightness(1.12); }
+.buy button:disabled { opacity: .7; cursor: default; }
+.buy .test { margin: 0 0 .8rem; padding: .5rem .8rem; border-radius: 9px; background: #f0b840; color: #2b2410; font-weight: 700; }
+.plan h4 { margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .95rem; font-weight: 700; }
+.plan h4.soon { color: var(--quiet); }
+.plan ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .98rem; line-height: 1.4; }
+@media (max-width: 900px) { nav { gap: 1.1rem; } nav a[href="#ai"], nav a[href="#counting"] { display: none; } }
+@media (max-width: 1000px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair, .pair.flip { grid-template-columns: minmax(0, 1fr); }
+  .pair.flip > :first-child { order: 0; }
+}
+@media (max-width: 760px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .bill { font-size: .95rem; }
+  .works { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .works dd + dt { margin-top: .9rem; }
+  .lane { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .hours, .key { grid-column: 1; }
+  .limit legend { float: none; margin-bottom: .5rem; }
+  .limit label { padding: .6rem .7rem; }
+  nav a:not(.name, .go) { display: none; }
+  .top .small a, .after a { display: inline-block; padding: .65rem 0; margin: -.65rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Added to the home page's styles on every other page. */
+.top.short { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.top.short h1 { max-width: 22ch; font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.crumb { margin: 0 0 1rem !important; font-size: 1rem !important; }
+.text > * { max-width: 44rem; }
+.text ::marker { font-variant-numeric: normal; }
+.text h2 { margin-top: 3.25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.text h2:first-child { margin-top: 0; }
+.text h3 { margin-top: 2rem; }
+.text ul, .text ol { padding-left: 1.35rem; }
+.text .sheet { margin-top: 1.4rem; }
+.text .sheet td, .text .sheet th { vertical-align: top; }
+.text tbody th { font-weight: 700; }
+.text pre { margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 9px; background: var(--tint); overflow-x: auto; }
+.text pre code { overflow-wrap: normal; }
+blockquote { margin: 1.25rem 0 0; padding: 1rem 1.25rem; border-radius: 12px; background: var(--tint); }
+blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
+.next { background: var(--tint); }
+.button { display: inline-block; margin-top: 1.4rem; padding: .8rem 1.3rem; border: 0; border-radius: 9px; background: var(--field); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:hover { filter: brightness(1.12); }
+.button.plain { background: none; border: 1px solid var(--line); color: var(--link); }
+.tool { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 12px; }
+.tool h2 { font-size: 1.6rem; }
+.tool .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
+.tool .drop { padding: 1.75rem 1.25rem; border: 2px dashed var(--line); border-radius: 12px; text-align: center; }
+.tool .drop.over { border-color: var(--link); background: var(--tint); }
+.tool .drop .button { margin-top: 0; }
+.tool .drop p { margin: .8rem auto 0; }
+.tool input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tool input[type=file]:focus-visible + .button { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tool .total { margin-top: 1.75rem; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; }
+.tool .set { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; align-items: end; }
+.tool .set label { display: grid; gap: .35rem; font-size: .95rem; }
+.tool select, .tool input[type=number] { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; }
+.tool select, .tool input[type=number] { height: 2.85rem; }
+.tool input[type=number] { width: 8rem; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 9rem; margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.bars i { flex: 1; min-width: 1px; max-width: 2.5rem; border-radius: 3px 3px 0 0; background: var(--a); }
+.ends { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .9rem; color: var(--quiet); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .tool .pick { grid-template-columns: minmax(0, 1fr); } .tool .sheet { font-size: .95rem; } .tool .sheet :is(th, td):nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><nav class="in" aria-label="Main">
+  <a class="name" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M46.3 7.2L45.1 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.8 46.3L54.7 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 46.3L9.3 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 7.2L18.9 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 29.6L57.8 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><path d="M26.5 29.6L6.2 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(34.1 38.5) rotate(-7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><g transform="translate(29.9 38.5) rotate(7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><path d="M37 28.2L54.1 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><path d="M27 28.2L9.9 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><g transform="translate(36.2 37.5) rotate(-33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><g transform="translate(27.8 37.5) rotate(33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><path d="M32 12.5V8.5" fill="none" stroke="var(--field)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="7.9" r="2.1" fill="#58c2ae"/><rect x="24.5" y="11.3" width="15" height="11" rx="3.2" fill="var(--field)"/><circle cx="28.8" cy="16.8" r="1.9" fill="#fff"/><circle cx="35.2" cy="16.8" r="1.9" fill="#fff"/><rect x="29.8" y="21.5" width="4.4" height="4" rx="0" fill="var(--field)"/><path d="M27.3 24.3h9.4a3 3 0 0 1 3 3.1L38.9 39a2.6 2.6 0 0 1-2.6 2.4h-8.6a2.6 2.6 0 0 1-2.6-2.4L24.3 27.4a3 3 0 0 1 3-3.1z" fill="var(--field)" fill-rule="evenodd"/></svg>Clanktime</a>
+  <a class="go" href="/">Coming soon</a>
+</nav></div>
+<header class="band top short"><div class="in">
+  <p class="crumb">Free tool</p>
+  <h1>How many hours did you spend in Claude Code?</h1>
+  <p>Claude Code keeps a record of every session on your computer. This free calculator turns those files into hours for each project. They are read inside this page and are not uploaded anywhere.</p>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="band"><div class="in">
+<div class="tool" id="tool">
+  <div class="pick">
+    <div><h2>Choose your projects folder</h2>
+      <p><strong>On a Mac:</strong> press the button, then <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd>, and paste this:</p>
+      <p><code>~/.claude/projects</code></p>
+      <p><strong>On Windows:</strong> press the button, and paste this in the Folder box:</p>
+      <p><code>%USERPROFILE%\.claude\projects</code></p>
+      <p class="small quiet">Your browser may ask whether to “upload” the files. That is its word for letting a page read them. This page’s own rules forbid it to connect to any server, so the files stay with you.</p></div>
+    <div class="drop" id="drop"><input type="file" id="files" webkitdirectory multiple aria-describedby="status"><label for="files" class="button">Choose the folder</label>
+      <p>or drop it here</p><p><button type="button" class="button plain" id="demo">Try it with made-up sessions</button></p></div>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="result" hidden>
+    <p class="total" id="total"></p><p id="about"></p>
+    <div class="set">
+      <label>Period<select id="period"><option value="0">Everything found</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="last">Last month</option></select></label>
+      <label>Count at most, per prompt<select id="cap"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></label>
+      <label>Your hourly rate, if you like<input type="number" id="rate" min="0" step="1" inputmode="decimal" placeholder="150"></label>
+    </div>
+    <div class="bars" id="bars" role="img"></div><div class="ends"><span id="first"></span><span id="last"></span></div>
+    <div class="scroll"><table class="sheet" style="margin-top:1.75rem"><thead><tr><th scope="col">Project</th><th scope="col" class="num">Prompts</th><th scope="col" class="num">Days</th><th scope="col" class="num">Hours</th><th scope="col" class="num" id="money">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button type="button" class="button" id="csv">Download as CSV</button>
+  </div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in text">
+<h2>How the hours are counted</h2>
+<p>Each prompt you send counts the minutes since your last one, up to a limit of 10. If you send a prompt at 9:00, one at 9:06 and one at 11:00, the second counts 6 minutes and the third counts 10. The first prompt after a long gap gets the full 10, for the reading and thinking that led to it.</p>
+<p>All projects share one clock. Two sessions side by side for an hour are one hour of your time, not two.</p>
+<p>Replies, tool calls and subagents are not counted. How long the agent ran and how long you worked are different numbers, and only the second one belongs on a bill. Tools that add up the whole session, or count until the agent’s last reply, will show more.</p>
+<h2>Where Claude Code keeps your sessions</h2>
+<p>Every session is a <code>.jsonl</code> file, one line for each message, in a folder named after the project:</p>
+<ul><li>Mac and Linux: <code>~/.claude/projects/</code></li><li>Windows: <code>%USERPROFILE%\.claude\projects\</code></li></ul>
+<p>If you set <code>CLAUDE_CONFIG_DIR</code>, look for <code>projects</code> in that folder instead. The files hold your whole conversations in plain text, so be careful where you send them.</p>
+<h2>Old sessions are deleted after 30 days</h2>
+<p>Claude Code removes sessions older than 30 days unless you tell it otherwise, so last quarter’s hours may already be gone. To keep them for a year, add this to <code>~/.claude/settings.json</code>:</p>
+<pre><code>{ "cleanupPeriodDays": 365 }</code></pre>
+<p>Anthropic describes this under <a href="https://code.claude.com/docs/en/claude-directory">application data in its documentation</a>.</p>
+<h2>What this calculator misses</h2>
+<ul><li>Sessions that ran in the cloud or on another computer. Their files are not on this one.</li><li>Chats on claude.ai.</li><li>Your other work: meetings, messages, code review, and AI tools besides Claude Code.</li></ul>
+<p>So it is a good answer to “how long did I spend on this?”, and only part of a timesheet.</p>
+</div></section>
+<section class="band next"><div class="in">
+<h2>Want this done for you, for all your work?</h2>
+<p>Clanktime counts Claude Code the same way every day, along with Codex, OpenCode, GitHub Copilot, Slack, email and meetings. It sorts the hours by client, and remembers them after the session files are gone.</p>
+<p>Clanktime is coming soon, for Mac and Windows. <a href="mailto:support@clanktime.com?subject=Tell%20me%20when%20Clanktime%20is%20ready">Write to us</a> and we will tell you when it is ready.</p>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+  <p>Planck time is the shortest time that means anything in physics. Clanktime is the time you spend with the robots.</p>
+  <ul class="links small"><li><a href="/claude-code-time-tracking/">Free Claude Code hours calculator</a></li><li><a href="/how-to-bill-for-ai-coding/">How to bill for AI coding</a></li></ul>
+  <p class="small">© 2026 <a href="https://mpulsedesign.com/">mPulse Design, LLC</a></p>
+</div></footer>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  let prompts = []; // { at: ms, project, name }
+
+  // A line of a session file counts if a person typed it: not a reply, a tool's
+  // result, a subagent, or a note that Claude Code added itself.
+  const typed = (r) => {
+    if (r.type !== 'user' || !r.uuid || r.isSidechain || r.isMeta || r.isCompactSummary) return false;
+    let text = r.message?.content;
+    if (Array.isArray(text)) {
+      if (text.some((p) => p?.type === 'tool_result')) return false;
+      const said = text.filter((p) => p?.type === 'text').map((p) => p.text).join(' ');
+      if (!said && text.some((p) => p?.type === 'image')) return true;
+      text = said;
+    }
+    return typeof text === 'string' && text.trim() !== '' && !/^\s*(<task-notification|<local-command-std|Caveat:)/.test(text);
+  };
+
+  const read = async (files) => {
+    const seen = new Set(), found = [], names = {};
+    let done = 0;
+    for (const { file, path } of files) {
+      const parts = path.split('/');
+      const at = parts.lastIndexOf('projects');
+      // The folder named after the project: below "projects", or the only one there is.
+      const project = (at >= 0 && at < parts.length - 2 ? parts[at + 1] : parts.at(-2) ?? '').replace(/--claude-worktrees-.*$/, '');
+      const line = (text) => {
+        if (!text.includes('"user"')) return;
+        let r;
+        try { r = JSON.parse(text); } catch { return; }
+        const time = Date.parse(r?.timestamp);
+        if (!r || !typed(r) || !time || seen.has(r.uuid)) return;
+        seen.add(r.uuid);
+        if (r.cwd) {
+          const cwd = r.cwd.replace(/[\\/]\.claude[\\/]worktrees[\\/].*$/, '');
+          const exact = cwd.replace(/[^a-zA-Z0-9]/g, '-') === project;
+          if (!names[project] || exact) names[project] = cwd.split(/[\\/]/).filter(Boolean).pop();
+        }
+        found.push({ at: time, project });
+      };
+      let rest = '';
+      const reader = file.stream().pipeThrough(new TextDecoderStream()).getReader();
+      for (;;) {
+        const { value, done: end } = await reader.read();
+        if (end) break;
+        const lines = (rest + value).split('\n');
+        rest = lines.pop();
+        lines.forEach(line);
+      }
+      line(rest);
+      if (++done % 20 === 0) $('status').textContent = `Reading ${done} of ${files.length} sessions…`;
+    }
+    for (const p of found) p.name = names[p.project] || p.project;
+    return found.sort((a, b) => a.at - b.at);
+  };
+
+  const day = (ms) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+  const nice = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  let shown = [];
+
+  const count = () => {
+    const cap = +$('cap').value, rate = +$('rate').value, period = $('period').value;
+    const now = new Date(), today = day(now);
+    let from = -Infinity, to = Infinity;
+    if (period === 'month') from = +new Date(now.getFullYear(), now.getMonth(), 1);
+    else if (period === 'last') { from = +new Date(now.getFullYear(), now.getMonth() - 1, 1); to = +new Date(now.getFullYear(), now.getMonth(), 1); }
+    else if (+period) from = +new Date(now.getFullYear(), now.getMonth(), now.getDate() - period + 1);
+
+    const projects = new Map(), days = new Map();
+    let before = -Infinity, total = 0, sent = 0;
+    for (const p of prompts) {
+      const minutes = Math.min((p.at - before) / 60000, cap); // one clock for all projects
+      before = p.at;
+      if (p.at < from || p.at >= to) continue;
+      const on = key(day(p.at));
+      const row = projects.get(p.project) ?? projects.set(p.project, { name: p.name, prompts: 0, minutes: 0, days: new Set() }).get(p.project);
+      row.prompts++; row.minutes += minutes; row.days.add(on);
+      days.set(on, (days.get(on) ?? 0) + minutes);
+      total += minutes; sent++;
+    }
+    shown = [...projects.values()].sort((a, b) => b.minutes - a.minutes);
+
+    const hours = (m) => (m / 60).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const money = (m) => (m / 60 * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    $('total').textContent = `${hours(total)} hours`;
+    $('about').textContent = sent ? `${plural(sent, 'prompt')} on ${plural(days.size, 'day')}, in ${plural(shown.length, 'project')}.${rate ? ` At your rate that is ${money(total)}.` : ''}` : 'There are no prompts in this period.';
+    $('money').hidden = !rate;
+    $('rows').replaceChildren(...shown.map((r) => {
+      const tr = document.createElement('tr'), th = document.createElement('th');
+      th.scope = 'row'; th.textContent = r.name; tr.append(th);
+      for (const text of [r.prompts.toLocaleString(), r.days.size, hours(r.minutes), ...(rate ? [money(r.minutes)] : [])]) {
+        const td = document.createElement('td'); td.className = 'num'; td.textContent = text; tr.append(td);
+      }
+      return tr;
+    }));
+
+    const on = [...days.keys()].sort();
+    $('bars').hidden = !on.length;
+    let list = [];
+    if (on.length) {
+      const [y, m, d] = on[0].split('-').map(Number);
+      const end = on.at(-1);
+      for (let i = 0; ; i++) { const at = new Date(y, m - 1, d + i); list.push(at); if (key(at) >= end) break; }
+      list = list.slice(-120); // more bars than this cannot be told apart
+    }
+    const top = Math.max(...days.values(), 1);
+    $('bars').setAttribute('aria-label', `Hours for each day. The most was ${hours(top)} hours.`);
+    $('bars').replaceChildren(...list.map((at) => {
+      const bar = document.createElement('i'), m = days.get(key(at)) ?? 0;
+      bar.style.height = `${m / top * 100}%`; bar.title = `${nice(at)}: ${hours(m)} hours`;
+      return bar;
+    }));
+    $('first').textContent = list.length ? nice(list[0]) : '';
+    $('last').textContent = list.length > 1 ? nice(list.at(-1)) : '';
+  };
+
+  const show = (found, said) => {
+    prompts = found;
+    $('result').hidden = !found.length;
+    $('status').textContent = said;
+    if (found.length) count();
+  };
+  const start = async (files) => {
+    files = files.filter(({ path }) => path.endsWith('.jsonl') && !path.includes('/subagents/'));
+    if (!files.length) return show([], 'There are no Claude Code sessions in that folder. Choose the one called “projects”, inside “.claude”.');
+    $('status').textContent = `Reading ${plural(files.length, 'session')}…`;
+    try {
+      const found = await read(files);
+      show(found, found.length ? '' : 'Those files have no prompts in them that this page can read.');
+    } catch { show([], 'The files could not be read. Try choosing the folder again.'); }
+  };
+
+  $('files').onchange = (e) => start([...e.target.files].map((file) => ({ file, path: file.webkitRelativePath || file.name })));
+  $('cap').onchange = $('period').onchange = $('rate').oninput = count;
+
+  const drop = $('drop');
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = async (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    const entries = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+    const files = [];
+    const walk = async (entry) => {
+      if (entry.isFile) return files.push({ file: await new Promise((yes, no) => entry.file(yes, no)), path: entry.fullPath });
+      const reader = entry.createReader();
+      for (;;) { // it hands over a hundred at a time
+        const some = await new Promise((yes, no) => reader.readEntries(yes, no));
+        if (!some.length) break;
+        for (const child of some) await walk(child);
+      }
+    };
+    try { for (const entry of entries) await walk(entry); } catch {}
+    start(files);
+  };
+
+  $('demo').onclick = () => {
+    const made = [];
+    const names = ['northwind-shop', 'harbor-labs-api', 'juniper-site'];
+    let seed = 7;
+    const chance = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let back = 27; back >= 0; back--) {
+      const d = new Date(); d.setDate(d.getDate() - back);
+      if (d.getDay() % 6 === 0) continue;
+      let at = +new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9, chance() * 50);
+      const name = () => names[Math.floor(chance() ** 1.6 * 3)];
+      let now = name();
+      for (let i = 0; i < 30 + chance() * 30; i++) {
+        if (chance() < .12) now = name();
+        at += (chance() < .08 ? 45 + chance() * 60 : 1 + chance() * 9) * 60000;
+        if (at < Date.now()) made.push({ at, project: now, name: now });
+      }
+    }
+    show(made, 'These sessions are made up. Choose your folder to see your own.');
+  };
+
+  $('csv').onclick = () => {
+    const rate = +$('rate').value, cell = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
+    const rows = [['Project', 'Prompts', 'Days', 'Hours', ...(rate ? ['Amount'] : [])], ...shown.map((r) => [r.name, r.prompts, r.days.size, (r.minutes / 60).toFixed(2), ...(rate ? [(r.minutes / 60 * rate).toFixed(2)] : [])])];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+    a.download = 'claude-code-hours.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+}
+</script>
+</body>
+</html>
