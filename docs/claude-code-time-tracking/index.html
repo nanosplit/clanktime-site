@@ -30,7 +30,7 @@
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #151817); --ink: light-dark(#14201d, #e8ecea); --quiet: light-dark(#52605c, #a3afab); --line: light-dark(#d8dfdc, #333a38);
   --field: light-dark(#0f6b5c, #0b4a40); --tint: light-dark(#e6f1ee, #1b2b27); --link: light-dark(#0f6b5c, #58c2ae);
-  --focus: light-dark(#e09a12, #f0b840);
+  --focus: light-dark(#8f4800, #f0b840); --edge: light-dark(#64736f, #798d86);
   /* the colors the app gives these clients in the pictures */
   --a: light-dark(#0f8a75, #1fa58c); --b: light-dark(#f47230, #e76624); --c: light-dark(#257de0, #338ced);
 }
@@ -50,6 +50,7 @@ img { display: block; width: 100%; height: auto; }
 .small { font-size: .9rem; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 
+.bar, .top, .never, footer, .skip, .warning.blue { --focus: #ffd166; } /* on teal, in both themes */
 .skip { position: fixed; left: 1rem; top: -4rem; z-index: 3; padding: .7rem 1.1rem; border-radius: 9px; background: #fff; color: #0b4a40; font-weight: 700; }
 .skip:focus { top: .5rem; }
 .bar { position: sticky; top: 0; z-index: 2; background: var(--field); color: #fff; padding: .6rem max(5vw, 1.25rem); }
@@ -59,11 +60,30 @@ nav a:hover { text-decoration: underline; }
 nav .name { display: flex; align-items: center; gap: .6rem; padding: 0; font-weight: 800; font-size: 1.25rem; margin-right: auto; }
 nav svg { width: 2.5rem; height: 2.5rem; }
 nav .go { background: #fff; color: #0b4a40; font-weight: 700; padding: .6rem 1.1rem; border-radius: 9px; }
+nav .list { display: contents; }
+nav .extra, nav button { display: none; }
+nav button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 9px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 nav .go:hover { background: #e6f1ee; text-decoration: none; }
+.button { display: inline-block; padding: .75rem 1.25rem; border: 2px solid var(--field); border-radius: 9px; background: var(--field); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
+.button:hover { filter: brightness(1.12); }
+.button.light { border-color: #fff; background: #fff; color: #0b4a40; }
+.button.light:hover { border-color: #e6f1ee; background: #e6f1ee; filter: none; }
+.button.line { border-color: #fff; background: none; }
+.button.line:hover { background: rgb(255 255 255 / .12); filter: none; }
+.button.wide { display: block; margin-top: 1.1rem; padding-left: .5rem; padding-right: .5rem; }
+.button[hidden] { display: none; }
+.guide .button { margin-top: 1rem; }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .top { background: var(--field); color: #fff; padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: clamp(9rem, 24vw, 19rem); }
 .top p { font-size: 1.2rem; max-width: 40rem; color: #e2f0ec; }
 .top a:not(.button) { color: #fff; }
 .top .small { font-size: .95rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero .card { grid-area: 1 / 2 / 3 / 3; padding: 1.25rem 1.5rem; border-radius: 12px; background: var(--bg); color: var(--ink); --focus: light-dark(#8f4800, #f0b840); }
+.hero .card .bill { margin: 0; max-width: none; }
+.more { display: inline-block; padding: .65rem 0; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: none; }
+.note { padding: .9rem 1.1rem; border-radius: 9px; background: var(--tint); }
 
 .shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 18px 50px rgb(6 40 34 / .22); }
 .lead { margin-top: calc(-1 * clamp(8rem, 22vw, 17.5rem)); padding: 0 max(5vw, 1.25rem); }
@@ -75,13 +95,13 @@ nav .go:hover { background: #e6f1ee; text-decoration: none; }
 .works li { margin: 0; }
 
 .day { margin-top: 2.25rem; }
+.mine .track { height: 2.9rem; }
+.mine .track i { bottom: 0; }
+.mine .track .tick { width: 3px; border-radius: 2px; background: var(--ink); top: 0; bottom: 55%; }
+.mine .track .meet, .key .meet { border: 2px solid var(--k); border-radius: 4px; }
 .lane { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.25rem; align-items: center; margin-bottom: .9rem; }
 .track { position: relative; height: 3.4rem; background: var(--tint); border-radius: 6px; overflow: hidden; }
 .track i { position: absolute; top: 0; bottom: 0; }
-.track.what i { top: 22%; bottom: 22%; width: 3px; border-radius: 2px; }
-.track.what .meet, .key .meet { border: 2px solid var(--k); border-radius: 4px; background: color-mix(in srgb, var(--k) 30%, transparent) !important; }
-#counted i { box-shadow: .5px 0 var(--k); } /* no hairlines between blocks */
-#counted, .key .not { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--quiet) 35%, transparent) 5px 6.5px), var(--tint); }
 .key { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 0 0 .4rem; padding: 0; list-style: none; font-size: .9rem; color: var(--quiet); }
 .key li { display: flex; align-items: center; gap: .5rem; margin: 0; }
 .key i { width: 1.6rem; height: 1rem; border-radius: 3px; }
@@ -94,8 +114,9 @@ nav .go:hover { background: #e6f1ee; text-decoration: none; }
 .hours { position: relative; height: 1.4rem; font-size: .875rem; color: var(--quiet); grid-column: 2; }
 .hours span { position: absolute; }
 .hours span:last-child { right: 0; }
-.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
 .sum b { display: block; font-size: 1.9rem; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sum small { display: block; min-height: 1.5em; font-size: .9rem; color: var(--quiet); }
 .sum li::before { content: ""; display: block; width: 2.75rem; height: .5rem; border-radius: 3px; background: var(--k); margin-bottom: .55rem; }
 
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
@@ -127,6 +148,7 @@ nav .go:hover { background: #e6f1ee; text-decoration: none; }
 .sheet thead th { border: 0; font-size: .9rem; color: var(--quiet); }
 .sheet .num { padding: .65rem 0 .65rem .8rem; text-align: right; white-space: nowrap; }
 .scroll { overflow-x: auto; }
+.hide { position: fixed; top: 0; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .private { background: var(--tint); }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 3.5rem; margin-top: 2rem; }
@@ -161,11 +183,16 @@ footer p:first-child { margin-top: 0; }
 footer a { display: inline-block; padding: .6rem 0; color: #fff; }
 footer .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.2rem 0 .6rem; padding: 0; list-style: none; }
 footer li { margin: 0; }
-.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 2.25rem 0 0; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.25rem; margin: 2.25rem 0 0; }
+.group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 1rem 1.25rem; }
+.group > div:first-child { grid-column: 1 / -1; }
+.group > div:first-child p { margin-top: .3rem; }
 .plan { padding: 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
 .plan.main { border: 2px solid var(--link); }
 .plan .cost { margin-top: .9rem; line-height: 1.35; }
-.plan .cost b { display: block; font-size: 1.9rem; line-height: 1.15; font-weight: 800; }
+.plan h4 { margin: 0; font-size: 1.2rem; line-height: 1.08; }
+.plan .cost b { font-size: 1.9rem; line-height: 1.15; font-weight: 800; }
+.plan .cost span:last-child { display: block; }
 .plan .who { margin-top: .6rem; }
 @media (min-width: 1001px) { .plan .cost { min-height: 5.1rem; } .plan .who { min-height: 4.7em; } }
 .buy { margin-top: 1.1rem; }
@@ -178,17 +205,31 @@ footer li { margin: 0; }
 .buy button:hover { filter: brightness(1.12); }
 .buy button:disabled { opacity: .7; cursor: default; }
 .buy .test { margin: 0 0 .8rem; padding: .5rem .8rem; border-radius: 9px; background: #f0b840; color: #2b2410; font-weight: 700; }
-.plan h4 { margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .95rem; font-weight: 700; }
-.plan h4.soon { color: var(--quiet); }
-.plan ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .98rem; line-height: 1.4; }
-@media (max-width: 900px) { nav { gap: 1.1rem; } nav a[href="#ai"], nav a[href="#counting"] { display: none; } }
+.plan details { border-top: 1px solid var(--line); }
+.plan .button + details, .plan form + details { margin-top: 1.3rem; }
+.plan summary { padding: .7rem 0; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.plan .soon summary { color: var(--quiet); }
+.plan ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .98rem; line-height: 1.4; }
+@media (max-width: 960px) {
+  nav { gap: .75rem; }
+  nav button { display: block; }
+  nav .list { position: absolute; top: 100%; left: 0; right: 0; display: none; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; padding: .25rem max(5vw, 1.25rem) 1rem; background: var(--field); box-shadow: 0 14px 24px rgb(6 40 34 / .3); }
+  nav .list.open { display: block; }
+  nav .list a, nav .extra { display: block; padding: .7rem 0; border-top: 1px solid rgb(255 255 255 / .2); }
+}
 @media (max-width: 1000px) {
-  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .card { grid-area: auto; max-width: 30rem; margin-top: 1.5rem; }
   .pair, .pair.flip { grid-template-columns: minmax(0, 1fr); }
   .pair.flip > :first-child { order: 0; }
 }
 @media (max-width: 760px) {
-  .plans { grid-template-columns: minmax(0, 1fr); }
+  .group { grid-template-columns: minmax(0, 1fr); }
+  .hero [data-later] { display: none; } /* they are no use on a phone, and Download stays in the bar */
+  .hero .more { display: block; width: fit-content; }
+  .hero br { display: none; }
+  .do { flex-direction: column; align-items: flex-start; }
   .bill { font-size: .95rem; }
   .works { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .works dd + dt { margin-top: .9rem; }
@@ -196,9 +237,26 @@ footer li { margin: 0; }
   .hours, .key { grid-column: 1; }
   .limit legend { float: none; margin-bottom: .5rem; }
   .limit label { padding: .6rem .7rem; }
-  nav a:not(.name, .go) { display: none; }
-  .top .small a, .after a { display: inline-block; padding: .65rem 0; margin: -.65rem 0; }
+  .acts .button { flex: 1 1 13rem; }
+  .after a { display: inline-block; padding: .65rem 0; margin: -.65rem 0; }
 }
+@media (max-width: 560px) {
+  nav { gap: .5rem; }
+  nav > * { flex: none; }
+  nav .name { gap: .45rem; }
+  nav svg { width: 2.2rem; height: 2.2rem; }
+  nav .go, nav button { padding-left: .8rem; padding-right: .8rem; }
+  /* a table too wide for a phone: one block for each row */
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack, .stack caption, .stack tbody { display: block; }
+  .stack tbody tr { display: grid; grid-template-columns: 1fr auto; padding: .7rem 0; border-top: 1px solid var(--line); }
+  .sheet.stack tbody :is(th, td) { padding: .1rem 0; border: 0; }
+  .stack tbody :is(th, td:last-child) { font-weight: 700; }
+  .stack tbody td:last-child { grid-area: 1 / 2; }
+  .stack tbody td:not(:last-child) { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--quiet); }
+  .stack tbody td:not(:last-child)::before { content: attr(data-label); }
+}
+@media (max-width: 370px) { nav svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Added to the home page's styles on every other page. */
 .top.short { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
@@ -214,13 +272,37 @@ footer li { margin: 0; }
 .text .sheet td, .text .sheet th { vertical-align: top; }
 .text tbody th { font-weight: 700; }
 .text pre { margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 9px; background: var(--tint); overflow-x: auto; }
-.text pre code { overflow-wrap: normal; }
+.text pre code { overflow-wrap: anywhere; white-space: pre-wrap; }
 blockquote { margin: 1.25rem 0 0; padding: 1rem 1.25rem; border-radius: 12px; background: var(--tint); }
 blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
 .next { background: var(--tint); }
+.top .button { margin-top: 0; }
+.top .soon-tag { margin: 1.2rem 0 0; border-color: #fff; color: #fff; font-size: .9rem; }
 .button { display: inline-block; margin-top: 1.4rem; padding: .8rem 1.3rem; border: 0; border-radius: 9px; background: var(--field); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .button:hover { filter: brightness(1.12); }
-.button.plain { background: none; border: 1px solid var(--line); color: var(--link); }
+.button.plain { background: none; border: 1px solid var(--edge); color: var(--link); }
+.button.copy { min-height: 2.75rem; margin-top: .75rem; padding: .5rem 1rem; }
+.do .button { margin-top: 0; }
+.do { margin-top: 1.4rem; }
+nav .soon { color: #e2f0ec; }
+.text details { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 12px; padding: 0 1.1rem; }
+.text details[open] { padding-bottom: 1.1rem; }
+summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
+.pro { margin-left: .4rem; padding: .1rem .5rem; border: 1px solid var(--link); border-radius: 6px; color: var(--link); font-size: .85rem; font-weight: 700; }
+.jump { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; }
+.jump p { margin: 0; font-weight: 700; }
+.jump ul { margin: .3rem 0 0; padding: 0; list-style: none; }
+.jump li { margin: 0; }
+.jump a { display: block; padding: .6rem 0; }
+.jump + h2 { margin-top: 0; }
+@media (min-width: 1100px) { .jump { float: right; width: 19rem; position: sticky; top: 5.5rem; } }
+@media (max-width: 1099px) { .jump + h2 { margin-top: 3.25rem; } }
+.text .chat { margin-top: 1rem; }
+.text .chat .sheet:first-child { margin-top: 0; }
+.text .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; max-width: none; margin-top: 1.4rem; }
+.four > div { padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
+.four h3 { margin: 0; }
+.four ul { margin: .6rem 0 0; padding-left: 1.1rem; }
 .tool { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 12px; }
 .tool h2 { font-size: 1.6rem; }
 .tool .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
@@ -233,13 +315,36 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
 .tool .total { margin-top: 1.75rem; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; }
 .tool .set { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; align-items: end; }
 .tool .set label { display: grid; gap: .35rem; font-size: .95rem; }
-.tool select, .tool input[type=number] { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; }
-.tool select, .tool input[type=number] { height: 2.85rem; }
+.tool select, .tool input[type=number] { padding: .55rem .7rem; border: 1px solid var(--edge); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.tool select, .tool input[type=number] { height: 2.9rem; }
 .tool input[type=number] { width: 8rem; }
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 9rem; margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
 .bars i { flex: 1; min-width: 1px; max-width: 2.5rem; border-radius: 3px 3px 0 0; background: var(--a); }
 .ends { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .9rem; color: var(--quiet); }
 [hidden] { display: none !important; }
+.tool tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
+.tool .path { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin-top: .4rem; }
+.tool .path .button { margin: 0; padding: .4rem .8rem; font-size: .95rem; }
+.tool .own > summary, .tool .phone { display: none; }
+.tool .days { margin-top: 1rem; }
+.tool .days .scroll { max-height: 22rem; overflow-y: auto; }
+.tool .days table { max-width: 24rem; }
+@media (max-width: 560px) {
+  nav .soon { display: none; }
+  .bill.lines, .bill.lines tbody, .bill.lines tfoot, .bill.lines caption { display: block; }
+  .bill.lines tr { display: flex; flex-wrap: wrap; justify-content: space-between; padding: .6rem 0; border-top: 1px solid var(--line); }
+  .bill.lines tfoot tr { border-top: 2px solid var(--ink); }
+  .bill.lines tr > * { padding: 0; border: 0; }
+  .bill.lines tbody th { flex: 0 0 100%; padding-bottom: .25rem; }
+  .bill.lines tfoot td:nth-child(2) { display: none; }
+}
+@media (max-width: 760px) {
+  .tool .phone { display: block; margin-bottom: 1.25rem; }
+  .tool .phone .button { margin-top: 0; }
+  .tool .own > summary { display: list-item; padding: .8rem 0; font-size: 1.15rem; border-top: 1px solid var(--line); }
+  .tool .drop .wide-only { display: none; }
+}
+@media (hover: none) and (pointer: coarse) { .tool .drop .by-hand { display: none; } } /* nothing to drag with */
 @media (max-width: 760px) { .tool .pick { grid-template-columns: minmax(0, 1fr); } .tool .sheet { font-size: .95rem; } .tool .sheet :is(th, td):nth-child(3) { display: none; } }
 </style>
 </head>
@@ -247,7 +352,7 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar"><nav class="in" aria-label="Main">
   <a class="name" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M46.3 7.2L45.1 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.8 46.3L54.7 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 46.3L9.3 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 7.2L18.9 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 29.6L57.8 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><path d="M26.5 29.6L6.2 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(34.1 38.5) rotate(-7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><g transform="translate(29.9 38.5) rotate(7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><path d="M37 28.2L54.1 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><path d="M27 28.2L9.9 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><g transform="translate(36.2 37.5) rotate(-33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><g transform="translate(27.8 37.5) rotate(33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><path d="M32 12.5V8.5" fill="none" stroke="var(--field)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="7.9" r="2.1" fill="#58c2ae"/><rect x="24.5" y="11.3" width="15" height="11" rx="3.2" fill="var(--field)"/><circle cx="28.8" cy="16.8" r="1.9" fill="#fff"/><circle cx="35.2" cy="16.8" r="1.9" fill="#fff"/><rect x="29.8" y="21.5" width="4.4" height="4" rx="0" fill="var(--field)"/><path d="M27.3 24.3h9.4a3 3 0 0 1 3 3.1L38.9 39a2.6 2.6 0 0 1-2.6 2.4h-8.6a2.6 2.6 0 0 1-2.6-2.4L24.3 27.4a3 3 0 0 1 3-3.1z" fill="var(--field)" fill-rule="evenodd"/></svg>Clanktime</a>
-  <a class="go" href="/">Coming soon</a>
+  <span class="soon">Coming soon</span><a class="go" href="mailto:support@clanktime.com?subject=Tell%20me%20when%20Clanktime%20is%20ready" title="Opens your email app">Ask for launch news</a>
 </nav></div>
 <header class="band top short"><div class="in">
   <p class="crumb">Free tool</p>
@@ -257,16 +362,19 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
 <main id="main" tabindex="-1">
 <section class="band"><div class="in">
 <div class="tool" id="tool">
+  <div class="phone"><button type="button" class="button demo">Try sample sessions</button>
+    <p>For your own hours, open this page on the computer where you use Claude Code.</p></div>
+  <details class="own" id="own" open><summary>Use my own files</summary>
   <div class="pick">
     <div><h2>Choose your projects folder</h2>
-      <p><strong>On a Mac:</strong> press the button, then <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd>, and paste this:</p>
-      <p><code>~/.claude/projects</code></p>
-      <p><strong>On Windows:</strong> press the button, and paste this in the Folder box:</p>
-      <p><code>%USERPROFILE%\.claude\projects</code></p>
-      <p class="small quiet">Your browser may ask whether to “upload” the files. That is its word for letting a page read them. This page’s own rules forbid it to connect to any server, so the files stay with you.</p></div>
+      <p><strong>On a Mac:</strong> copy the path, then choose the folder. Press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd> and paste it.</p>
+      <p class="path"><code id="mac">~/.claude/projects</code> <button type="button" class="button plain copy" data-copy="mac">Copy Mac path</button></p>
+      <p><strong>On Windows:</strong> copy the path, then choose the folder. Paste it in the Folder box.</p>
+      <p class="path"><code id="windows">%USERPROFILE%\.claude\projects</code> <button type="button" class="button plain copy" data-copy="windows">Copy Windows path</button></p></div>
     <div class="drop" id="drop"><input type="file" id="files" webkitdirectory multiple aria-describedby="status"><label for="files" class="button">Choose the folder</label>
-      <p>or drop it here</p><p><button type="button" class="button plain" id="demo">Try it with made-up sessions</button></p></div>
-  </div>
+      <p class="by-hand">or drop it here</p><p class="wide-only"><button type="button" class="button plain demo">Try it with made-up sessions</button></p>
+      <p class="small quiet">Your browser may ask whether to “upload” the files. That is its word for letting a page read them. This page’s own rules forbid it to connect to any server, so the files stay with you.</p></div>
+  </div></details>
   <p id="status" role="status"></p>
   <div id="result" hidden>
     <p class="total" id="total"></p><p id="about"></p>
@@ -276,14 +384,18 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
       <label>Your hourly rate, if you like<input type="number" id="rate" min="0" step="1" inputmode="decimal" placeholder="150"></label>
     </div>
     <div class="bars" id="bars" role="img"></div><div class="ends"><span id="first"></span><span id="last"></span></div>
-    <div class="scroll"><table class="sheet" style="margin-top:1.75rem"><thead><tr><th scope="col">Project</th><th scope="col" class="num">Prompts</th><th scope="col" class="num">Days</th><th scope="col" class="num">Hours</th><th scope="col" class="num" id="money">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <details class="days" id="days"><summary>Show daily hours</summary><div class="scroll" tabindex="0" role="region" aria-label="Hours for each day"><table class="sheet"><thead><tr><th scope="col">Date</th><th scope="col" class="num">Hours</th></tr></thead><tbody id="daily"></tbody></table></div>
+      <p class="small quiet">Each day is rounded by itself, so the days can add up to slightly more or less than the total.</p></details>
+    <div class="scroll"><table class="sheet" style="margin-top:1.75rem"><thead><tr><th scope="col">Project</th><th scope="col" class="num">Prompts</th><th scope="col" class="num">Days</th><th scope="col" class="num">Hours</th><th scope="col" class="num" id="money">Amount</th></tr></thead><tbody id="rows"></tbody><tfoot id="all"></tfoot></table></div>
+    <p class="small quiet" id="basis"></p>
     <button type="button" class="button" id="csv">Download as CSV</button>
   </div>
 </div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in text">
 <h2>How the hours are counted</h2>
-<p>Each prompt you send counts the minutes since your last one, up to a limit of 10. If you send a prompt at 9:00, one at 9:06 and one at 11:00, the second counts 6 minutes and the third counts 10. The first prompt after a long gap gets the full 10, for the reading and thinking that led to it.</p>
+<p>Each prompt you send counts the minutes since your last one, up to a limit. The default limit is 10 minutes.<span id="uses"></span></p>
+<p>With the default limit: if you send a prompt at 9:00, one at 9:06 and one at 11:00, the second counts 6 minutes and the third counts 10. The first prompt after a long gap gets the full 10, for the reading and thinking that led to it.</p>
 <p>All projects share one clock. Two sessions side by side for an hour are one hour of your time, not two.</p>
 <p>Replies, tool calls and subagents are not counted. How long the agent ran and how long you worked are different numbers, and only the second one belongs on a bill. Tools that add up the whole session, or count until the agent’s last reply, will show more.</p>
 <h2>Where Claude Code keeps your sessions</h2>
@@ -309,6 +421,37 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
   <ul class="links small"><li><a href="/claude-code-time-tracking/">Free Claude Code hours calculator</a></li><li><a href="/how-to-bill-for-ai-coding/">How to bill for AI coding</a></li></ul>
   <p class="small">© 2026 <a href="https://mpulsedesign.com/">mPulse Design, LLC</a></p>
 </div></footer>
+<script id="shared">
+{ // build.py puts this on every page
+  // Buttons that lead nowhere yet should not jump to the top either.
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-later]')) e.preventDefault(); });
+
+  // The menu on a phone
+  const list = document.getElementById('menu'), button = document.querySelector('nav button');
+  const open = (yes) => { list.classList.toggle('open', yes); button.setAttribute('aria-expanded', yes); };
+  if (button) {
+    button.onclick = () => open(!list.classList.contains('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && list.classList.contains('open')) { open(false); button.focus(); } });
+    document.addEventListener('click', (e) => { if (e.target.closest?.('#menu a') || !e.target.closest?.('nav')) open(false); });
+    document.querySelector('nav').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) open(false); });
+  }
+
+  // Buttons that copy the text of the element they name
+  const said = document.createElement('p');
+  said.className = 'hide';
+  said.setAttribute('role', 'status');
+  document.body.append(said);
+  document.addEventListener('click', async (e) => {
+    const by = e.target.closest?.('[data-copy]');
+    if (!by) return;
+    const from = document.getElementById(by.dataset.copy), label = by.dataset.label ??= by.textContent;
+    try { await navigator.clipboard.writeText(from.innerText.trim()); by.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(from); by.textContent = 'Selected, now copy it'; }
+    said.textContent = by.textContent;
+    setTimeout(() => { by.textContent = label; said.textContent = ''; }, 2500);
+  });
+}
+</script>
 <script>
 {
   const $ = (id) => document.getElementById(id);
@@ -370,7 +513,7 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
   const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
   const nice = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  let shown = [];
+  let shown = [], all;
 
   const count = () => {
     const cap = +$('cap').value, rate = +$('rate').value, period = $('period').value;
@@ -381,7 +524,7 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
     else if (+period) from = +new Date(now.getFullYear(), now.getMonth(), now.getDate() - period + 1);
 
     const projects = new Map(), days = new Map();
-    let before = -Infinity, total = 0, sent = 0;
+    let before = -Infinity, sent = 0;
     for (const p of prompts) {
       const minutes = Math.min((p.at - before) / 60000, cap); // one clock for all projects
       before = p.at;
@@ -390,23 +533,30 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
       const row = projects.get(p.project) ?? projects.set(p.project, { name: p.name, prompts: 0, minutes: 0, days: new Set() }).get(p.project);
       row.prompts++; row.minutes += minutes; row.days.add(on);
       days.set(on, (days.get(on) ?? 0) + minutes);
-      total += minutes; sent++;
+      sent++;
     }
     shown = [...projects.values()].sort((a, b) => b.minutes - a.minutes);
 
-    const hours = (m) => (m / 60).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const money = (m) => (m / 60 * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    $('total').textContent = `${hours(total)} hours`;
-    $('about').textContent = sent ? `${plural(sent, 'prompt')} on ${plural(days.size, 'day')}, in ${plural(shown.length, 'project')}.${rate ? ` At your rate that is ${money(total)}.` : ''}` : 'There are no prompts in this period.';
+    // As in the app: hours are rounded to a hundredth before they are multiplied, so
+    // anyone can check an amount from the hours beside it, and the rows add up to the total.
+    const cents = (x) => Math.round(x * 100 + 1e-7) / 100;
+    const two = (x) => x.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    for (const r of shown) { r.hours = cents(r.minutes / 60); r.amount = cents(r.hours * rate); }
+    all = { prompts: sent, days: days.size, hours: cents(shown.reduce((sum, r) => sum + r.hours, 0)), amount: cents(shown.reduce((sum, r) => sum + r.amount, 0)) };
+    $('total').textContent = `${two(all.hours)} hours`;
+    $('about').textContent = sent ? `${plural(sent, 'prompt')} on ${plural(days.size, 'day')}, in ${plural(shown.length, 'project')}.${rate ? ` At your rate that is ${two(all.amount)}.` : ''}` : 'There are no prompts in this period.';
     $('money').hidden = !rate;
-    $('rows').replaceChildren(...shown.map((r) => {
+    const row = (name, ...cells) => {
       const tr = document.createElement('tr'), th = document.createElement('th');
-      th.scope = 'row'; th.textContent = r.name; tr.append(th);
-      for (const text of [r.prompts.toLocaleString(), r.days.size, hours(r.minutes), ...(rate ? [money(r.minutes)] : [])]) {
-        const td = document.createElement('td'); td.className = 'num'; td.textContent = text; tr.append(td);
-      }
+      th.scope = 'row'; th.textContent = name; tr.append(th);
+      for (const text of cells) { const td = document.createElement('td'); td.className = 'num'; td.textContent = text; tr.append(td); }
       return tr;
-    }));
+    };
+    const line = (name, r, on) => row(name, r.prompts.toLocaleString(), on, two(r.hours), ...(rate ? [two(r.amount)] : []));
+    $('rows').replaceChildren(...shown.map((r) => line(r.name, r, r.days.size)));
+    $('all').replaceChildren(...(shown.length ? [line('Total', all, all.days)] : []));
+    $('basis').textContent = `Hours are rounded to a hundredth for each project.${rate ? ' Each amount is those hours times your rate, in the currency of your rate.' : ''}${shown.length > 1 ? ' In the total, a day with several projects counts once.' : ''}`;
+    $('uses').textContent = ` Your calculation above uses ${cap}.`;
 
     const on = [...days.keys()].sort();
     $('bars').hidden = !on.length;
@@ -417,11 +567,14 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
       for (let i = 0; ; i++) { const at = new Date(y, m - 1, d + i); list.push(at); if (key(at) >= end) break; }
       list = list.slice(-120); // more bars than this cannot be told apart
     }
-    const top = Math.max(...days.values(), 1);
-    $('bars').setAttribute('aria-label', `Hours for each day. The most was ${hours(top)} hours.`);
+    const top = Math.max(...days.values(), 1), peak = on.find((d) => days.get(d) === top);
+    const dated = (k) => { const [y, m, d] = k.split('-'); return nice(new Date(y, m - 1, d)); };
+    $('bars').setAttribute('aria-label', `Hours for each day.${peak ? ` The most was ${two(top / 60)} hours, on ${dated(peak)}.` : ''} The list below has every day.`);
+    $('days').hidden = !on.length;
+    $('daily').replaceChildren(...on.map((d) => row(dated(d), two(days.get(d) / 60))));
     $('bars').replaceChildren(...list.map((at) => {
       const bar = document.createElement('i'), m = days.get(key(at)) ?? 0;
-      bar.style.height = `${m / top * 100}%`; bar.title = `${nice(at)}: ${hours(m)} hours`;
+      bar.style.height = `${m / top * 100}%`; bar.title = `${nice(at)}: ${two(m / 60)} hours`;
       return bar;
     }));
     $('first').textContent = list.length ? nice(list[0]) : '';
@@ -468,7 +621,11 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
     start(files);
   };
 
-  $('demo').onclick = () => {
+  // On a phone there is seldom a folder to choose, so the samples come first.
+  if (matchMedia('(max-width: 760px)').matches) $('own').open = false;
+  matchMedia('(min-width: 761px)').onchange = (e) => { if (e.matches) $('own').open = true; };
+
+  const demo = () => {
     const made = [];
     const names = ['northwind-shop', 'harbor-labs-api', 'juniper-site'];
     let seed = 7;
@@ -487,10 +644,11 @@ blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
     }
     show(made, 'These sessions are made up. Choose your folder to see your own.');
   };
+  document.querySelectorAll('.demo').forEach((b) => { b.onclick = demo; });
 
   $('csv').onclick = () => {
     const rate = +$('rate').value, cell = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
-    const rows = [['Project', 'Prompts', 'Days', 'Hours', ...(rate ? ['Amount'] : [])], ...shown.map((r) => [r.name, r.prompts, r.days.size, (r.minutes / 60).toFixed(2), ...(rate ? [(r.minutes / 60 * rate).toFixed(2)] : [])])];
+    const rows = [['Project', 'Prompts', 'Days', 'Hours', ...(rate ? ['Amount'] : [])], ...shown.map((r) => [r.name, r.prompts, r.days.size, r.hours.toFixed(2), ...(rate ? [r.amount.toFixed(2)] : [])])];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
     a.download = 'claude-code-hours.csv';
