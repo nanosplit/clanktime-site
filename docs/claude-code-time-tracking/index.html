@@ -56,7 +56,7 @@ img { display: block; width: 100%; height: auto; }
 .bar { position: sticky; top: 0; z-index: 2; background: var(--field); color: #fff; padding: .6rem max(5vw, 1.25rem); }
 nav { display: flex; align-items: center; gap: 1.5rem; }
 nav a { color: #fff; text-decoration: none; padding: .6rem 0; white-space: nowrap; }
-nav a:hover { text-decoration: underline; }
+nav a:hover, nav [aria-current]:not(.go) { text-decoration: underline; text-underline-offset: 6px; }
 nav .name { display: flex; align-items: center; gap: .6rem; padding: 0; font-weight: 800; font-size: 1.25rem; margin-right: auto; }
 nav svg { width: 2.5rem; height: 2.5rem; }
 nav .go { background: #fff; color: #0b4a40; font-weight: 700; padding: .6rem 1.1rem; border-radius: 9px; }
@@ -155,6 +155,9 @@ nav .go:hover { background: #e6f1ee; text-decoration: none; }
 .cols p { margin-top: .5rem; }
 .never { padding: 1.4rem 1.5rem; border-radius: 12px; background: var(--field); color: #fff; }
 .never ul { margin: .8rem 0 0; padding-left: 1.2rem; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.split .bill { max-width: none; margin-top: 0; }
+.split .bill td { padding: .6rem 0; color: inherit; white-space: normal; }
 .guide { padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 5.5rem; }
 .guide ol { margin-top: 1.25rem; }
 .warning { max-width: 21rem; margin: .8rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: light-dark(#f3f5f4, #232928); font: .875rem/1.4 system-ui, "Segoe UI", sans-serif; }
@@ -221,7 +224,7 @@ footer li { margin: 0; }
   .plans { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero .card { grid-area: auto; max-width: 30rem; margin-top: 1.5rem; }
-  .pair, .pair.flip { grid-template-columns: minmax(0, 1fr); }
+  .pair, .pair.flip, .split { grid-template-columns: minmax(0, 1fr); }
   .pair.flip > :first-child { order: 0; }
 }
 @media (max-width: 760px) {
@@ -310,6 +313,7 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
 .tool .drop.over { border-color: var(--link); background: var(--tint); }
 .tool .drop .button { margin-top: 0; }
 .tool .drop p { margin: .8rem auto 0; }
+.tool .drop .stays { margin: 0 auto 1.1rem; }
 .tool input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .tool input[type=file]:focus-visible + .button { outline: 3px solid var(--focus); outline-offset: 3px; }
 .tool .total { margin-top: 1.75rem; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; }
@@ -346,6 +350,13 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
 }
 @media (hover: none) and (pointer: coarse) { .tool .drop .by-hand { display: none; } } /* nothing to drag with */
 @media (max-width: 760px) { .tool .pick { grid-template-columns: minmax(0, 1fr); } .tool .sheet { font-size: .95rem; } .tool .sheet :is(th, td):nth-child(3) { display: none; } }
+.top .button.line { border: 2px solid #fff; }
+.cols h3 a { display: inline-block; }
+.text .faq { max-width: 44rem; }
+.text .faq details { margin: 0; padding: 0; border-width: 0 0 1px; border-radius: 0; }
+.text .faq details[open] { padding-bottom: 0; }
+.cols.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.text tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -357,7 +368,7 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
 <header class="band top short"><div class="in">
   <p class="crumb">Free tool</p>
   <h1>How many hours did you spend in Claude Code?</h1>
-  <p>Claude Code keeps a record of every session on your computer. This free calculator turns those files into hours for each project. They are read inside this page and are not uploaded anywhere.</p>
+  <p>Claude Code keeps a record of every session on your computer. This free calculator turns those files into hours for each project. The page reads them on your computer. Nothing is uploaded.</p>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="band"><div class="in">
@@ -367,13 +378,17 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
   <details class="own" id="own" open><summary>Use my own files</summary>
   <div class="pick">
     <div><h2>Choose your projects folder</h2>
+      <p>It is called <code>projects</code>, inside <code>.claude</code>. That one folder is all this page needs.</p>
       <p><strong>On a Mac:</strong> copy the path, then choose the folder. Press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd> and paste it.</p>
       <p class="path"><code id="mac">~/.claude/projects</code> <button type="button" class="button plain copy" data-copy="mac">Copy Mac path</button></p>
       <p><strong>On Windows:</strong> copy the path, then choose the folder. Paste it in the Folder box.</p>
       <p class="path"><code id="windows">%USERPROFILE%\.claude\projects</code> <button type="button" class="button plain copy" data-copy="windows">Copy Windows path</button></p></div>
-    <div class="drop" id="drop"><input type="file" id="files" webkitdirectory multiple aria-describedby="status"><label for="files" class="button">Choose the folder</label>
+    <div class="drop" id="drop"><p class="stays"><strong>Nothing is uploaded.</strong> This page reads the files on your computer, and its own security rules block uploads.</p>
+      <input type="file" id="files" webkitdirectory multiple aria-describedby="status"><label for="files" class="button">Choose the folder</label>
       <p class="by-hand">or drop it here</p><p class="wide-only"><button type="button" class="button plain demo">Try it with made-up sessions</button></p>
-      <p class="small quiet">Your browser may ask whether to “upload” the files. That is its word for letting a page read them. This page’s own rules forbid it to connect to any server, so the files stay with you.</p></div>
+      <p class="small quiet" id="asks-upload">Your browser may ask whether to “upload” the files. That is its word for letting a page read them. They stay on your computer.</p>
+      <p class="small quiet" id="asks-view" hidden>Your browser will ask whether this site may “view and copy” the files. That is its word for letting a page read them. They stay on your computer, and the page can’t change them.</p>
+      <p class="small quiet">A big folder is fine. None of it goes over the internet, and even a few gigabytes usually take seconds to read.</p></div>
   </div></details>
   <p id="status" role="status"></p>
   <div id="result" hidden>
@@ -471,39 +486,78 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
     return typeof text === 'string' && text.trim() !== '' && !/^\s*(<task-notification|<local-command-std|Caveat:)/.test(text);
   };
 
-  const read = async (files) => {
-    const seen = new Set(), found = [], names = {};
-    let done = 0;
-    for (const { file, path } of files) {
-      const parts = path.split('/');
-      const at = parts.lastIndexOf('projects');
-      // The folder named after the project: below "projects", or the only one there is.
-      const project = (at >= 0 && at < parts.length - 2 ? parts[at + 1] : parts.at(-2) ?? '').replace(/--claude-worktrees-.*$/, '');
-      const line = (text) => {
-        if (!text.includes('"user"')) return;
-        let r;
-        try { r = JSON.parse(text); } catch { return; }
-        const time = Date.parse(r?.timestamp);
-        if (!r || !typed(r) || !time || seen.has(r.uuid)) return;
-        seen.add(r.uuid);
-        if (r.cwd) {
-          const cwd = r.cwd.replace(/[\\/]\.claude[\\/]worktrees[\\/].*$/, '');
-          const exact = cwd.replace(/[^a-zA-Z0-9]/g, '-') === project;
-          if (!names[project] || exact) names[project] = cwd.split(/[\\/]/).filter(Boolean).pop();
-        }
-        found.push({ at: time, project });
-      };
-      let rest = '';
-      const reader = file.stream().pipeThrough(new TextDecoderStream()).getReader();
-      for (;;) {
-        const { value, done: end } = await reader.read();
-        if (end) break;
-        const lines = (rest + value).split('\n');
-        rest = lines.pop();
-        lines.forEach(line);
+  // Nearly all of a session is replies and what tools gave back. Their first few letters
+  // tell, so they are passed over unread. Inside a text these quotes would be written \",
+  // so nothing that a person typed can look like this.
+  const HEAD = 2048, theirs = /"(type|role)":"assistant"|"type":"tool_result"/;
+
+  // Hands over each line of a file that may be a prompt. The file is read in pieces, so it
+  // is never in memory whole, however long the session was.
+  const lines = async (file, each) => {
+    const decoder = new TextDecoder();
+    let size = 8 << 20;
+    for (let from = 0; from < file.size;) {
+      const bytes = new Uint8Array(await file.slice(from, from + size).arrayBuffer());
+      const last = from + bytes.length >= file.size;
+      let start = 0;
+      while (start < bytes.length) {
+        let end = bytes.indexOf(10, start);
+        if (end < 0) { if (!last) break; end = bytes.length; }
+        if (!theirs.test(decoder.decode(bytes.subarray(start, Math.min(end, start + HEAD))))) each(decoder.decode(bytes.subarray(start, end)));
+        start = end + 1;
       }
-      line(rest);
-      if (++done % 20 === 0) $('status').textContent = `Reading ${done} of ${files.length} sessions…`;
+      if (last) return;
+      if (!start) size *= 2; // one line is longer than a whole piece
+      from += start; // the next piece begins with the line that was cut off
+    }
+  };
+
+  const readOne = async ({ file, path }) => {
+    const parts = path.split('/');
+    const at = parts.lastIndexOf('projects');
+    // The folder named after the project: below "projects", or the only one there is.
+    const project = (at >= 0 && at < parts.length - 2 ? parts[at + 1] : parts.at(-2) ?? '').replace(/--claude-worktrees-.*$/, '');
+    const found = [];
+    await lines(file, (text) => {
+      if (!text.includes('"user"')) return;
+      let r;
+      try { r = JSON.parse(text); } catch { return; }
+      const time = Date.parse(r?.timestamp);
+      if (r && time && typed(r)) found.push({ id: r.uuid, at: time, project, cwd: r.cwd });
+    });
+    return found;
+  };
+
+  let reading = 0; // choosing another folder, or the samples, stops the reading before it
+  const read = async (files, turn) => {
+    // In order of name, like the app: a prompt that is in two files belongs to the first.
+    files.sort((a, b) => (a.path < b.path ? -1 : 1));
+    const each = [];
+    let next = 0, done = 0, told = performance.now();
+    const work = async () => {
+      while (next < files.length && turn === reading) {
+        const i = next++;
+        each[i] = await readOne(files[i]);
+        done++;
+        if (turn === reading && performance.now() - told > 500) {
+          told = performance.now();
+          $('status').textContent = `Reading on your computer: ${done.toLocaleString()} of ${plural(files.length, 'session')}…`;
+        }
+      }
+    };
+    await Promise.all([work(), work(), work(), work()]);
+    if (turn !== reading) return [];
+
+    const seen = new Set(), found = [], names = {};
+    for (const p of each.flat()) {
+      if (seen.has(p.id)) continue;
+      seen.add(p.id);
+      if (p.cwd) {
+        const cwd = p.cwd.replace(/[\\/]\.claude[\\/]worktrees[\\/].*$/, '');
+        const exact = cwd.replace(/[^a-zA-Z0-9]/g, '-') === p.project;
+        if (!names[p.project] || exact) names[p.project] = cwd.split(/[\\/]/).filter(Boolean).pop();
+      }
+      found.push({ at: p.at, project: p.project });
     }
     for (const p of found) p.name = names[p.project] || p.project;
     return found.sort((a, b) => a.at - b.at);
@@ -588,16 +642,47 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
     if (found.length) count();
   };
   const start = async (files) => {
+    const turn = ++reading;
     files = files.filter(({ path }) => path.endsWith('.jsonl') && !path.includes('/subagents/'));
     if (!files.length) return show([], 'There are no Claude Code sessions in that folder. Choose the one called “projects”, inside “.claude”.');
-    $('status').textContent = `Reading ${plural(files.length, 'session')}…`;
+    $('status').textContent = `Reading ${plural(files.length, 'session')} on your computer…`;
     try {
-      const found = await read(files);
-      show(found, found.length ? '' : 'Those files have no prompts in them that this page can read.');
-    } catch { show([], 'The files could not be read. Try choosing the folder again.'); }
+      const found = await read(files, turn);
+      if (turn === reading) show(found, found.length ? '' : 'Those files have no prompts in them that this page can read.');
+    } catch { if (turn === reading) show([], 'The files could not be read. Try choosing the folder again.'); }
   };
 
   $('files').onchange = (e) => start([...e.target.files].map((file) => ({ file, path: file.webkitRelativePath || file.name })));
+
+  // Chrome and Edge have a second way to choose a folder. It asks whether the site may
+  // “view and copy” the files, not “upload” them, and gives leave to read and not to write. It also
+  // does not list every file first, so subagents' folders are passed over.
+  if (window.showDirectoryPicker) {
+    $('asks-upload').hidden = true;
+    $('asks-view').hidden = false;
+    $('files').onclick = async (e) => {
+      e.preventDefault();
+      let folder;
+      try { folder = await showDirectoryPicker({ id: 'claude-projects', mode: 'read' }); } catch { return; } // closed, or not allowed
+      const turn = ++reading;
+      $('status').textContent = 'Looking for sessions on your computer…';
+      const files = [];
+      const walk = async (dir, path) => {
+        const inside = [];
+        for await (const [name, entry] of dir.entries()) {
+          if (entry.kind === 'directory') { if (name !== 'subagents') inside.push(walk(entry, `${path}/${name}`)); }
+          else if (name.endsWith('.jsonl')) inside.push(entry.getFile().then((file) => files.push({ file, path: `${path}/${name}` })));
+        }
+        await Promise.all(inside);
+      };
+      try {
+        // If it is all of .claude, only the sessions in it are looked at.
+        if (folder.name === '.claude') folder = await folder.getDirectoryHandle('projects');
+        await walk(folder, folder.name);
+      } catch {}
+      if (turn === reading) start(files);
+    };
+  }
   $('cap').onchange = $('period').onchange = $('rate').oninput = count;
 
   const drop = $('drop');
@@ -626,6 +711,7 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
   matchMedia('(min-width: 761px)').onchange = (e) => { if (e.matches) $('own').open = true; };
 
   const demo = () => {
+    reading++;
     const made = [];
     const names = ['northwind-shop', 'harbor-labs-api', 'juniper-site'];
     let seed = 7;
