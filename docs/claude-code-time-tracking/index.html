@@ -409,8 +409,8 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
 </div></section>
 <section class="band" style="padding-top:0"><div class="in text">
 <h2>How the hours are counted</h2>
-<p>Each prompt you send counts the minutes since your last one, up to a limit. The default limit is 10 minutes.<span id="uses"></span></p>
-<p>With the default limit: if you send a prompt at 9:00, one at 9:06 and one at 11:00, the second counts 6 minutes and the third counts 10. The first prompt after a long gap gets the full 10, for the reading and thinking that led to it.</p>
+<p>Each prompt you send counts the minutes since your last one, up to <span id="uses">10 minutes</span>. You can change that limit beside your result, and in the settings of the Clanktime app.</p>
+<p>If you send a prompt at 9:00, one at 9:06 and one at 11:00, the second counts <span id="short">6</span> minutes and the third counts <span id="long">10</span>. The first prompt after a long gap gets the full <span id="full">10</span>, for the reading and thinking that led to it.</p>
 <p>All projects share one clock. Two sessions side by side for an hour are one hour of your time, not two.</p>
 <p>Replies, tool calls and subagents are not counted. How long the agent ran and how long you worked are different numbers, and only the second one belongs on a bill. Tools that add up the whole session, or count until the agent’s last reply, will show more.</p>
 <h2>Where Claude Code keeps your sessions</h2>
@@ -610,7 +610,7 @@ summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
     $('rows').replaceChildren(...shown.map((r) => line(r.name, r, r.days.size)));
     $('all').replaceChildren(...(shown.length ? [line('Total', all, all.days)] : []));
     $('basis').textContent = `Hours are rounded to a hundredth for each project.${rate ? ' Each amount is those hours times your rate, in the currency of your rate.' : ''}${shown.length > 1 ? ' In the total, a day with several projects counts once.' : ''}`;
-    $('uses').textContent = ` Your calculation above uses ${cap}.`;
+    $('uses').textContent = `${cap} minutes`; $('short').textContent = Math.min(6, cap); $('long').textContent = $('full').textContent = cap; // the text follows the choice
 
     const on = [...days.keys()].sort();
     $('bars').hidden = !on.length;
