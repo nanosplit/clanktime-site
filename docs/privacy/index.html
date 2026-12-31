@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clanktime privacy policy</title>
+<meta name="description" content="What Clanktime reads and keeps on your computer, what mPulse Design receives, and the choices you have.">
+<link rel="canonical" href="https://clanktime.com/privacy/">
+<meta name="theme-color" content="#0f6b5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b4a40" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clanktime">
+<meta property="og:url" content="https://clanktime.com/privacy/">
+<meta property="og:title" content="Privacy policy">
+<meta property="og:description" content="What Clanktime reads and keeps on your computer, what mPulse Design receives, and the choices you have.">
+<meta property="og:image" content="https://clanktime.com/og/privacy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Privacy policy">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"name": "Privacy policy", "description": "What Clanktime reads and keeps on your computer, what mPulse Design receives, and the choices you have.", "url": "https://clanktime.com/privacy/", "publisher": {"@type": "Organization", "name": "Clanktime", "url": "https://clanktime.com/", "logo": "https://clanktime.com/apple-touch-icon.png", "parentOrganization": {"@type": "Organization", "name": "mPulse Design, LLC", "url": "https://mpulsedesign.com/"}}, "@type": "WebPage"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Clanktime", "item": "https://clanktime.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy policy", "item": "https://clanktime.com/privacy/"}]}]}</script>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #151817); --ink: light-dark(#14201d, #e8ecea); --quiet: light-dark(#52605c, #a3afab); --line: light-dark(#d8dfdc, #333a38);
+  --field: light-dark(#0f6b5c, #0b4a40); --tint: light-dark(#e6f1ee, #1b2b27); --link: light-dark(#0f6b5c, #58c2ae);
+  --focus: light-dark(#8f4800, #f0b840); --edge: light-dark(#64736f, #798d86);
+  /* the colors the app gives these clients in the pictures */
+  --a: light-dark(#0f8a75, #1fa58c); --b: light-dark(#f47230, #e76624); --c: light-dark(#257de0, #338ced);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 "Schibsted Grotesk", system-ui, "Segoe UI", sans-serif; overflow-x: clip; }
+.band { padding: clamp(2.75rem, 6vw, 5.5rem) max(5vw, 1.25rem); }
+.in { max-width: 70rem; margin: 0 auto; }
+h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.35rem, 6.2vw, 4.1rem); font-weight: 800; max-width: 15ch; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 750; }
+h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0; }
+p { margin: .9rem 0 0; max-width: 62ch; }
+a { color: var(--link); text-underline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+.quiet { color: var(--quiet); }
+.small { font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.bar, .top, .never, footer, .skip, .warning.blue { --focus: #ffd166; } /* on teal, in both themes */
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 3; padding: .7rem 1.1rem; border-radius: 9px; background: #fff; color: #0b4a40; font-weight: 700; }
+.skip:focus { top: .5rem; }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--field); color: #fff; padding: .6rem max(5vw, 1.25rem); }
+nav { display: flex; align-items: center; gap: 1.5rem; }
+nav a { color: #fff; text-decoration: none; padding: .6rem 0; white-space: nowrap; }
+nav a:hover, nav [aria-current]:not(.go) { text-decoration: underline; text-underline-offset: 6px; }
+nav .name { display: flex; align-items: center; gap: .6rem; padding: 0; font-weight: 800; font-size: 1.25rem; margin-right: auto; }
+nav svg { width: 2.5rem; height: 2.5rem; }
+nav .go { background: #fff; color: #0b4a40; font-weight: 700; padding: .6rem 1.1rem; border-radius: 9px; }
+nav .list { display: contents; }
+nav .extra, nav button { display: none; }
+nav button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 9px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+nav .go:hover { background: #e6f1ee; text-decoration: none; }
+.button { display: inline-block; padding: .75rem 1.25rem; border: 2px solid var(--field); border-radius: 9px; background: var(--field); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
+.button:hover { filter: brightness(1.12); }
+.button.light { border-color: #fff; background: #fff; color: #0b4a40; }
+.button.light:hover { border-color: #e6f1ee; background: #e6f1ee; filter: none; }
+.button.line { border-color: #fff; background: none; }
+.button.line:hover { background: rgb(255 255 255 / .12); filter: none; }
+.button.wide { display: block; margin-top: 1.1rem; padding-left: .5rem; padding-right: .5rem; }
+.button[hidden] { display: none; }
+.guide .button { margin-top: 1rem; }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.top { background: var(--field); color: #fff; padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: clamp(9rem, 24vw, 19rem); }
+.top p { font-size: 1.2rem; max-width: 40rem; color: #e2f0ec; }
+.top a:not(.button) { color: #fff; }
+.top .small { font-size: .95rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero .card { grid-area: 1 / 2 / 3 / 3; padding: 1.25rem 1.5rem; border-radius: 12px; background: var(--bg); color: var(--ink); --focus: light-dark(#8f4800, #f0b840); }
+.hero .card .bill { margin: 0; max-width: none; }
+.more { display: inline-block; padding: .65rem 0; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: none; }
+.note { padding: .9rem 1.1rem; border-radius: 9px; background: var(--tint); }
+
+.shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 18px 50px rgb(6 40 34 / .22); }
+.film { position: relative; max-width: 64rem; margin: 2rem 0 1.25rem; border-radius: 14px; overflow: hidden; background: #ffd9c4; box-shadow: 0 18px 50px rgb(6 40 34 / .22); }
+.film video, .film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.play[hidden] { display: none; }
+.play:focus-visible { outline-offset: -5px; border-radius: 14px; }
+.play span { position: absolute; left: var(--x, 50%); top: var(--y, 50%); transform: translate(-50%, -50%); display: flex; align-items: center; gap: .7em; padding: .8em 1.4em; border-radius: 99px; background: #0b4a40; color: #fff; font-size: clamp(.85rem, 1.7vw, 1.2rem); font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px rgb(6 40 34 / .35); }
+.play span::before { content: ""; border-left: .85em solid; border-block: .52em solid transparent; }
+.play:hover span { background: #0f6b5c; }
+.story { max-width: 34ch; margin-top: 1.4rem; font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.4; text-wrap: pretty; }
+.films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2.5rem 2rem; margin: 3.5rem 0 2.5rem; }
+.films h3 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+.films .film { margin-top: 1.1rem; }
+.films .play span { padding: .65em 1.15em; font-size: .95rem; }
+.script { max-width: 44rem; margin-top: 1rem; }
+.script p { margin-top: .7rem; }
+.lead { margin-top: calc(-1 * clamp(8rem, 22vw, 17.5rem)); padding: 0 max(5vw, 1.25rem); }
+.lead p { margin-top: .9rem; }
+.works { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: .8rem 1.75rem; margin: 2.5rem 0 0; }
+.works dt { color: var(--quiet); }
+.works dd { margin: 0; }
+.works ul { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 1.1rem; }
+.works li { margin: 0; }
+
+.day { margin-top: 2.25rem; }
+.mine .track { height: 2.9rem; }
+.mine .track i { bottom: 0; }
+.mine .track .tick { width: 3px; border-radius: 2px; background: var(--ink); top: 0; bottom: 55%; }
+.mine .track .meet, .key .meet { border: 2px solid var(--k); border-radius: 4px; }
+.mine .track .timed, .key .timed { border: 2px dashed var(--ink); }
+.lane { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.25rem; align-items: center; margin-bottom: .9rem; }
+.track { position: relative; height: 3.4rem; background: var(--tint); border-radius: 6px; overflow: hidden; }
+.track i { position: absolute; top: 0; bottom: 0; }
+.key { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 0 0 .4rem; padding: 0; list-style: none; font-size: .9rem; color: var(--quiet); }
+.key li { display: flex; align-items: center; gap: .5rem; margin: 0; }
+.key i { width: 1.6rem; height: 1rem; border-radius: 3px; }
+.key .tick { width: 3px; height: 1.2rem; background: var(--quiet); }
+.limit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.75rem 0 0; padding: 0; border: 0; }
+.limit legend { float: left; padding: 0; margin-right: .75rem; }
+.limit label { display: flex; align-items: center; gap: .45rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.limit label:has(:checked) { border-color: var(--link); background: var(--tint); font-weight: 700; }
+.limit input { margin: 0; accent-color: var(--link); }
+.hours { position: relative; height: 1.4rem; font-size: .875rem; color: var(--quiet); grid-column: 2; }
+.hours span { position: absolute; }
+.hours span:last-child { right: 0; }
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.sum b { display: block; font-size: 1.9rem; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sum small { display: block; min-height: 1.5em; font-size: .9rem; color: var(--quiet); }
+.sum li::before { content: ""; display: block; width: 2.75rem; height: .5rem; border-radius: 3px; background: var(--k); margin-bottom: .55rem; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.pair + .pair { margin-top: clamp(3rem, 7vw, 6rem); }
+.pair.flip > :first-child { order: 2; }
+.pair.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.pair .shot { box-shadow: none; max-width: 44rem; }
+.motto { font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+.bill { width: 100%; max-width: 27rem; margin-top: 1.6rem; border-collapse: collapse; }
+.bill caption { text-align: left; font-size: .9rem; color: var(--quiet); padding-bottom: .5rem; }
+.bill th, .bill td { padding: .6rem 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
+.bill th { text-align: left; }
+.bill td:nth-child(2) { color: var(--quiet); padding: 0 .8rem; white-space: nowrap; }
+.bill .ai > * { font-weight: 700; color: var(--link); }
+.bill tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; font-size: 1.15rem; }
+
+.soon-tag { display: inline-block; margin: 0 0 .9rem; padding: .25rem .7rem; border: 1px solid var(--link); border-radius: 9px; color: var(--link); font-size: .9rem; font-weight: 700; }
+.chat { padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 12px; }
+.chat p { margin: 0; }
+.chat .you { width: fit-content; max-width: 88%; margin: 0 0 1.2rem auto; padding: .7rem 1rem; border-radius: 12px; background: var(--tint); font-weight: 700; }
+.chat * + .you { margin-top: 1.8rem; }
+.chat .bill { margin: .9rem 0 0; max-width: none; }
+.chat .bill td:nth-child(2) { color: inherit; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 3rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.asks li { margin: 0; padding: .8rem 0; border-top: 1px solid var(--line); font-weight: 700; }
+.sheet { width: 100%; border-collapse: collapse; }
+.sheet caption { padding-bottom: .7rem; text-align: left; font-weight: 700; }
+.sheet th, .sheet td { padding: .65rem .8rem .65rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
+.sheet thead th { border: 0; font-size: .9rem; color: var(--quiet); }
+.sheet .num { padding: .65rem 0 .65rem .8rem; text-align: right; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.hide { position: fixed; top: 0; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a major feature: a band of its own color from edge to edge, a big title, one real button */
+.stage { padding: clamp(3.5rem, 8vw, 7rem) max(5vw, 1.25rem); overflow: clip; }
+.stage h2, .grand { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -.022em; line-height: 1.04; }
+.stage .say { font-size: 1.15rem; }
+.warm { background: light-dark(#ffdcc7, #40210f); }
+.cool { background: light-dark(#d5e6fb, #112a46); }
+.reach { margin-top: 2.5rem; }
+.reach ul { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; }
+.reach li, .reach-top { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; margin: 0; }
+.reach li b { line-height: 1.25; }
+.reach li div { position: relative; height: 3rem; border-radius: 9px; background: rgb(255 255 255 / .07); overflow: hidden; }
+.reach i { position: absolute; inset: 0 0 0 auto; border-radius: 9px; background: var(--k); }
+.reach .on { border-radius: 0 9px 9px 0; mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.reach .a { --k: #7fdecb; } .reach .b { --k: #8fbfff; } .reach .c { --k: #ff9a5c; }
+.reach li span { position: absolute; inset: 0 1rem 0 auto; display: grid; place-items: center end; color: #06241e; font-weight: 700; font-size: .95rem; text-align: right; line-height: 1.2; }
+.reach-top { display: flex; justify-content: space-between; margin: 0 0 .6rem 14rem; font-size: .9rem; opacity: .8; }
+.reach + .cards { margin-top: 2.5rem; }
+.deep { color-scheme: dark; background: #082f28; color: var(--ink); }
+.warm, .cool, .private { --quiet: light-dark(#46524f, #b9c4c0); --link: light-dark(#0b5a4d, #6fd3c0); }
+.stage .button:not(.light, .line), .big { padding: 1rem 1.6rem; font-size: 1.15rem; border-radius: 12px; }
+.stage .button:not(.light, .line) { border-color: light-dark(#0f6b5c, #7fdccb); background: light-dark(#0f6b5c, #7fdccb); color: light-dark(#fff, #06241e); }
+.stage .button.ghost { border-color: currentColor; background: none; color: var(--link); }
+.stage .button.ghost:hover { background: rgb(128 160 150 / .15); filter: none; }
+.go-on { margin-top: 1.75rem; }
+.go-on.do { gap: .75rem; }
+.go-on .button::after, .tile h3 a::after { content: " →"; content: " →" / ""; }
+.app { display: block; border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 24px 60px rgb(6 30 26 / .28); }
+.app img { width: 106.6%; max-width: none; margin-left: -3.3%; } /* the page's own edge, left of the cards, is cut off */
+.app.trim img { margin-top: -2.8%; }
+@media (max-width: 560px) { .app img { width: 110.8%; margin-left: -5.4%; } .app.trim img { margin-top: -4%; } }
+.app.full img { width: 100%; margin-left: 0; }
+@media (min-width: 1001px) {
+  .stage .pair .app { margin-right: calc(-1 * min(4vw, 4.5rem)); }
+  .stage .pair.flip .app { margin-right: 0; margin-left: calc(-1 * min(4vw, 4.5rem)); }
+  .stage .pair.rise { align-items: end; } /* a list that goes on: it rises out of the lower edge */
+  .stage .pair.rise > div { align-self: center; }
+  .stage .pair.rise .app { margin-bottom: calc(-1 * clamp(3.5rem, 8vw, 7rem)); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.tile { position: relative; grid-column: span 5; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--tint); }
+.tile.wide { grid-column: span 7; }
+.tile > div { padding: 1.6rem 1.75rem 1.4rem; }
+.tile h3 { font-size: 1.6rem; font-weight: 800; line-height: 1.12; letter-spacing: -.012em; }
+.tile h3 a { color: inherit; text-decoration: none; }
+.tile h3 a::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; } /* the whole tile is the link */
+.tile:hover h3 a { text-decoration: underline; }
+.tile:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tile h3 a:focus-visible { outline: 0; }
+.tile p { margin-top: .6rem; }
+.tile .app { max-height: 17rem; mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); /* it goes on below */ margin: auto 0 0 1.75rem; border-radius: 12px 0 0; box-shadow: 0 10px 34px rgb(6 30 26 / .2); }
+.tile .talk { margin: auto 1.75rem 1.75rem; padding: 0; }
+.tile .talk p { margin: 0; padding: .9rem 1.1rem; border-radius: 14px; background: var(--bg); }
+.tile .talk .you { width: fit-content; margin: 0 0 .75rem auto; background: light-dark(#0f6b5c, #7fdccb); color: light-dark(#fff, #06241e); font-weight: 700; }
+.deep .track { background: rgb(255 255 255 / .09); }
+.deep .mine .track { height: 3.6rem; }
+.deep .sum { margin-top: 2.5rem; }
+.deep .sum b { font-size: clamp(2.3rem, 5vw, 3.6rem); letter-spacing: -.02em; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.rules li { margin: 0; padding: 1.6rem 1.75rem; border-radius: 18px; background: var(--tint); }
+.rules li:nth-child(2) { background: light-dark(#ffdcc7, #40210f); }
+.rules li:nth-child(3) { background: light-dark(#d5e6fb, #112a46); }
+.rules b { display: block; font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.rules strong { display: block; margin-top: .7rem; font-size: 1.15rem; line-height: 1.3; }
+.rules span { display: block; margin-top: .4rem; }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.sides > div { padding: 1.75rem 2rem; border-radius: 18px; background: var(--tint); }
+.sides h3 { font-size: 1.6rem; font-weight: 800; line-height: 1.12; }
+.offer tr:first-child > * { border-top: 0; }
+.offer { padding: 1rem 1.75rem 1.25rem; border-radius: 14px; background: var(--bg); box-shadow: 0 24px 60px rgb(6 30 26 / .18); }
+
+.private { background: var(--tint); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 3.5rem; margin-top: 2rem; }
+.cols p { margin-top: .5rem; }
+.never { padding: 1.4rem 1.5rem; border-radius: 12px; background: var(--field); color: #fff; }
+.never ul { margin: .8rem 0 0; padding-left: 1.2rem; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.split .bill { max-width: none; margin-top: 0; }
+.split .bill td { padding: .6rem 0; color: inherit; white-space: normal; }
+.guide { padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 5.5rem; }
+.guide ol { margin-top: 1.25rem; }
+.warning { max-width: 21rem; margin: .8rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: light-dark(#f3f5f4, #232928); font: .875rem/1.4 system-ui, "Segoe UI", sans-serif; }
+.warning b { display: block; font-size: 1rem; }
+.warning p { margin: .4rem 0 0; }
+.warning div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .9rem; }
+.warning div:first-child { margin-top: 0; }
+.warning span { padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.warning .press { outline: 3px solid var(--focus); outline-offset: 2px; }
+.warning.blue { border-radius: 0; border-color: #0a5a9c; background: #0a5a9c; color: #fff; }
+.warning.blue span { border-color: #fff; border-radius: 0; background: none; }
+.warning.blue u { display: inline-block; margin: .3rem 0 0 .2rem; border-radius: 1px; }
+.warning.blue div { justify-content: flex-end; }
+.faq { max-width: 50rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 1rem 0; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.faq p { margin: 0 0 1rem; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+ol { margin: .8rem 0 0; padding-left: 1.35rem; }
+li { margin: .45rem 0; }
+.after { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.after ol { max-width: 62ch; }
+footer { background: var(--field); color: #e2f0ec; }
+footer.band { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+footer p:first-child { margin-top: 0; }
+footer a { display: inline-block; padding: .6rem 0; color: #fff; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.2rem 0 .6rem; padding: 0; list-style: none; }
+footer li { margin: 0; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.25rem; margin: 2.25rem 0 0; }
+.group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 1rem 1.25rem; }
+.group > div:first-child { grid-column: 1 / -1; }
+.group > div:first-child p { margin-top: .3rem; }
+.plan { padding: 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
+.plan.main { border: 2px solid var(--link); }
+.plan .cost { margin-top: .9rem; line-height: 1.35; }
+.plan h4 { margin: 0; font-size: 1.2rem; line-height: 1.08; }
+.plan .cost b { font-size: 1.9rem; line-height: 1.15; font-weight: 800; }
+.plan .cost span:last-child { display: block; }
+.plan .who { margin-top: .6rem; }
+@media (min-width: 1001px) { .plan .cost { min-height: 5.1rem; } .plan .who { min-height: 4.7em; } }
+.buy { margin: 1.1rem 0; }
+.buy fieldset { margin: 0; padding: 0; border: 0; }
+.buy legend { padding: 0; font-weight: 700; }
+.buy label { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.buy label:has(:checked) { border-color: var(--link); background: var(--tint); font-weight: 700; }
+.buy input { margin: 0; accent-color: var(--link); }
+.buy button { width: 100%; margin-top: .8rem; padding: .75rem 1rem; border: 0; border-radius: 9px; background: var(--field); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.buy button:hover { filter: brightness(1.12); }
+.buy button:disabled { opacity: .7; cursor: default; }
+.buy .deal { margin: 1rem 0 0; font-size: .95rem; line-height: 1.5; }
+.buy .deal strong { display: block; font-size: 1.05rem; }
+.buy > .small, .buy form > .small { margin: .6rem 0 0; }
+.buy .small:empty { display: none; }
+dialog.buy { box-sizing: border-box; width: min(27rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: inherit; }
+dialog.buy::backdrop { background: rgb(0 0 0 / .55); }
+.buy h2 { margin: 0 0 .6rem; font-size: 1.5rem; }
+.buy legend.small { font-weight: 400; }
+.buy button.close { float: right; width: 2.5rem; height: 2.5rem; margin: -.5rem -.6rem 0 0; padding: 0; background: none; color: inherit; font-size: 1.6rem; font-weight: 400; line-height: 1; }
+.buy label.agree { align-items: flex-start; padding: .2rem 0; border: 0; background: none; font-size: .95rem; font-weight: 400; }
+.buy label.agree input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .15rem; }
+.buy .test { margin: 0 0 .8rem; padding: .5rem .8rem; border-radius: 9px; background: #f0b840; color: #2b2410; font-weight: 700; }
+.plan details { border-top: 1px solid var(--line); }
+.plan .button + details, .plan form + details { margin-top: 1.3rem; }
+.plan summary { padding: .7rem 0; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.plan .soon summary { color: var(--quiet); }
+.plan ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .98rem; line-height: 1.4; }
+@media (max-width: 960px) {
+  nav { gap: .75rem; }
+  nav button { display: block; }
+  nav .list { position: absolute; top: 100%; left: 0; right: 0; display: none; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; padding: .25rem max(5vw, 1.25rem) 1rem; background: var(--field); box-shadow: 0 14px 24px rgb(6 40 34 / .3); }
+  nav .list.open { display: block; }
+  nav .list a, nav .extra { display: block; padding: .7rem 0; border-top: 1px solid rgb(255 255 255 / .2); }
+}
+@media (max-width: 1000px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .card { grid-area: auto; max-width: 30rem; margin-top: 1.5rem; }
+  .pair, .pair.flip, .split { grid-template-columns: minmax(0, 1fr); }
+  .pair.flip > :first-child { order: 0; }
+  .tile, .tile.wide { grid-column: span 6; }
+  .rules { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .group, .sides { grid-template-columns: minmax(0, 1fr); }
+  .tile, .tile.wide { grid-column: 1 / -1; }
+  .tile > div, .rules li, .sides > div { padding: 1.35rem 1.35rem 1.2rem; }
+  .tile .app { max-height: none; margin: auto 1.35rem 1.35rem; border-radius: 12px; mask-image: none; } /* whole on a phone */
+  .tile .talk { margin: auto 1.35rem 1.35rem; padding: 0; }
+  .go-on .button { width: 100%; }
+  .hero [data-later] { display: none; } /* they are no use on a phone, and Download stays in the bar */
+  .hero .more { display: block; width: fit-content; }
+  .hero br { display: none; }
+  .do { flex-direction: column; align-items: flex-start; }
+  .bill { font-size: .95rem; }
+  .works { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .works dd + dt { margin-top: .9rem; }
+  .lane { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .hours, .key { grid-column: 1; }
+  .limit legend { float: none; margin-bottom: .5rem; }
+  .limit label { padding: .6rem .7rem; }
+  .acts .button { flex: 1 1 13rem; }
+  .after a { display: inline-block; padding: .65rem 0; margin: -.65rem 0; }
+}
+@media (max-width: 560px) {
+  nav { gap: .5rem; }
+  nav > * { flex: none; }
+  nav .name { gap: .45rem; }
+  nav svg { width: 2.2rem; height: 2.2rem; }
+  nav .go, nav button { padding-left: .8rem; padding-right: .8rem; }
+  /* a table too wide for a phone: one block for each row */
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack, .stack caption, .stack tbody { display: block; }
+  .stack tbody tr { display: grid; grid-template-columns: 1fr auto; padding: .7rem 0; border-top: 1px solid var(--line); }
+  .sheet.stack tbody :is(th, td) { padding: .1rem 0; border: 0; }
+  .stack tbody :is(th, td:last-child) { font-weight: 700; }
+  .stack tbody td:last-child { grid-area: 1 / 2; }
+  .stack tbody td:not(:last-child) { grid-column: 1 / -1; display: flex; gap: 1rem; justify-content: space-between; color: var(--quiet); }
+  .stack tbody td:not(:last-child)::before { content: attr(data-label); }
+}
+@media (max-width: 760px) { .reach li { grid-template-columns: minmax(0, 1fr); gap: .3rem; } .reach-top { margin-left: 0; } }
+@media (max-width: 370px) { nav svg { display: none; } nav { gap: .35rem; } nav .go, nav button { padding-inline: .6rem; } .bill { font-size: .875rem; } }
+/* A contrast theme takes away background colors, so what is chosen or pressed gets a line. */
+@media (forced-colors: active) { .button, nav .go, nav button, .play, .bar { border: 1px solid; } nav [aria-current], :has(> input:checked) { outline: 2px solid Highlight; } }
+@media (prefers-contrast: more) { :root { --quiet: light-dark(#333f3b, #d3dad7); --line: light-dark(#64736f, #8d9a96); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Added to the home page's styles on every other page. */
+.top.short { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.top.short h1 { max-width: 22ch; font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.crumb { margin: 0 0 1rem !important; font-size: 1rem !important; }
+.text > * { max-width: 44rem; }
+.text ::marker { font-variant-numeric: normal; }
+.text h2 { margin-top: 3.25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.text h2:first-child { margin-top: 0; }
+.text h3 { margin-top: 2rem; }
+.text ul, .text ol { padding-left: 1.35rem; }
+.text .sheet { margin-top: 1.4rem; }
+.text .sheet td, .text .sheet th { vertical-align: top; }
+.text tbody th { font-weight: 700; }
+.text pre { margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 9px; background: var(--tint); overflow-x: auto; }
+.text pre code { overflow-wrap: anywhere; white-space: pre-wrap; }
+blockquote { margin: 1.25rem 0 0; padding: 1rem 1.25rem; border-radius: 12px; background: var(--tint); }
+blockquote p { margin: 0; } blockquote p + p { margin-top: .8rem; }
+.top .button { margin-top: 0; }
+.top .soon-tag { margin: 1.2rem 0 0; border-color: #fff; color: #fff; font-size: .9rem; }
+.button { display: inline-block; margin-top: 1.4rem; padding: .8rem 1.3rem; border: 0; border-radius: 9px; background: var(--field); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:hover { filter: brightness(1.12); }
+.button.plain { background: none; border: 1px solid var(--edge); color: var(--link); }
+.button.copy { min-height: 2.75rem; margin-top: .75rem; padding: .5rem 1rem; }
+.do .button { margin-top: 0; }
+.do { margin-top: 1.4rem; }
+nav .soon { color: #e2f0ec; }
+.text details { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 12px; padding: 0 1.1rem; }
+.text details[open] { padding-bottom: 1.1rem; }
+summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
+.pro { margin-left: .4rem; padding: .1rem .5rem; border: 1px solid var(--link); border-radius: 6px; color: var(--link); font-size: .85rem; font-weight: 700; }
+.jump { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; }
+.jump p { margin: 0; font-weight: 700; }
+.jump ul { margin: .3rem 0 0; padding: 0; list-style: none; }
+.jump li { margin: 0; }
+.jump a { display: block; padding: .6rem 0; }
+.jump + h2 { margin-top: 0; }
+@media (min-width: 1100px) { .jump { float: right; width: 19rem; position: sticky; top: 5.5rem; } }
+@media (max-width: 1099px) { .jump + h2 { margin-top: 3.25rem; } }
+.text .chat { margin-top: 1rem; }
+.text .chat .sheet:first-child { margin-top: 0; }
+.text .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; max-width: none; margin-top: 1.4rem; }
+.four > div { padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
+.four h3 { margin: 0; }
+.four ul { margin: .6rem 0 0; padding-left: 1.1rem; }
+.tool { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 12px; }
+.tool h2 { font-size: 1.6rem; }
+.tool .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
+.tool .drop { padding: 1.75rem 1.25rem; border: 2px dashed var(--line); border-radius: 12px; text-align: center; }
+.tool .drop.over { border-color: var(--link); background: var(--tint); }
+.tool .drop .button { margin-top: 0; }
+.tool .drop p { margin: .8rem auto 0; }
+.tool .drop .stays { margin: 0 auto 1.1rem; }
+.tool input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tool input[type=file]:focus-visible + .button { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tool .total { margin-top: 1.75rem; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; }
+.tool .set { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; align-items: end; }
+.tool .set label { display: grid; gap: .35rem; font-size: .95rem; }
+.tool select, .tool input[type=number] { padding: .55rem .7rem; border: 1px solid var(--edge); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.tool select, .tool input[type=number] { height: 2.9rem; }
+.tool input[type=number] { width: 8rem; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 9rem; margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.bars i { flex: 1; min-width: 1px; max-width: 2.5rem; border-radius: 3px 3px 0 0; background: var(--a); }
+.ends { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .9rem; color: var(--quiet); }
+[hidden] { display: none !important; }
+.tool tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
+.tool .path { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin-top: .4rem; }
+.tool .path .button { margin: 0; padding: .4rem .8rem; font-size: .95rem; }
+.tool .own > summary, .tool .phone { display: none; }
+.tool .days { margin-top: 1rem; }
+.tool .days .scroll { max-height: 22rem; overflow-y: auto; }
+.tool .days table { max-width: 24rem; }
+@media (max-width: 560px) {
+  nav .soon { display: none; }
+  .bill.lines, .bill.lines tbody, .bill.lines tfoot, .bill.lines caption { display: block; }
+  .bill.lines tr { display: flex; flex-wrap: wrap; justify-content: space-between; padding: .6rem 0; border-top: 1px solid var(--line); }
+  .bill.lines tfoot tr { border-top: 2px solid var(--ink); }
+  .bill.lines tr > * { padding: 0; border: 0; }
+  .bill.lines tbody th { flex: 0 0 100%; padding-bottom: .25rem; }
+  .bill.lines tfoot td:nth-child(2) { display: none; }
+}
+@media (max-width: 760px) {
+  .tool .phone { display: block; margin-bottom: 1.25rem; }
+  .tool .phone .button { margin-top: 0; }
+  .tool .own > summary { display: list-item; padding: .8rem 0; font-size: 1.15rem; border-top: 1px solid var(--line); }
+  .tool .drop .wide-only { display: none; }
+}
+@media (hover: none) and (pointer: coarse) { .tool .drop .by-hand { display: none; } } /* nothing to drag with */
+@media (max-width: 760px) { .tool .pick { grid-template-columns: minmax(0, 1fr); } .tool .sheet { font-size: .95rem; } .tool .sheet :is(th, td):nth-child(3) { display: none; } }
+.top .button.line { border: 2px solid #fff; }
+.cols h3 a { display: inline-block; }
+.text .faq { max-width: 44rem; }
+.text .faq details { margin: 0; padding: 0; border-width: 0 0 1px; border-radius: 0; }
+.text .faq details[open] { padding-bottom: 0; }
+.cols.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.text tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
+/* bands of color, and cards on them */
+.stage .text h2 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 18ch; }
+.text > :is(.cards, .steps, .offer, .split) { max-width: none; }
+.stage .text > p, .stage .split p { font-size: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.cards + .cards { margin-top: 1.25rem; }
+.cards.half { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+@media (min-width: 1001px) { .cards.five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .five > div { grid-column: span 2; } .five > div:nth-child(-n+2) { grid-column: span 3; } }
+.stage p, .stage li { text-wrap: pretty; }
+.stage h2 + :is(p, .note) { margin-top: 1.25rem; }
+.cards + p, .steps + p, .offer + p { margin-top: 1.5rem; }
+@media (prefers-color-scheme: light) { .deep .offer { color-scheme: light; color: var(--ink); } }
+.stage .plan .button, .stage .plan button { padding: .75rem .5rem; font-size: 1rem; border-radius: 9px; }
+.plan { border-radius: 18px; }
+.plan.main { box-shadow: 0 18px 50px rgb(6 40 34 / .16); }
+.cards.small-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1rem; }
+.cards > div { padding: 1.6rem 1.75rem; border-radius: 18px; background: var(--tint); scroll-margin-top: 5.5rem; }
+.cards > .never { background: var(--field); }
+.stage:is(.warm, .cool, .private) :is(.cards > div:not(.never), blockquote, .note, pre) { background: var(--bg); }
+.deep .cards > div { background: rgb(255 255 255 / .08); }
+.cards h3 { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+.small-cards h3 { font-size: 1.15rem; }
+.cards ul { margin: .8rem 0 0; padding-left: 1.2rem; }
+.cards .never ul { font-weight: 400; font-size: inherit; line-height: inherit; }
+.never a { color: #fff; }
+.mid { margin-top: 2.75rem !important; font-size: 1.45rem; }
+.big-sum { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.says { padding: 0 !important; list-style: none; }
+.says li { margin: 0; padding: .7rem 0; border-top: 1px solid var(--line); }
+.says li:first-child { border-top: 0; }
+.bubbles { display: grid; justify-items: end; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.bubbles li { margin: 0; padding: .9rem 1.2rem; border-radius: 16px 16px 4px; background: var(--bg); font-size: 1.1rem; font-weight: 700; }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.75rem 2rem; margin-top: 2.25rem; padding: 0 !important; list-style: none; }
+.steps li { counter-increment: step; margin: 0; }
+.steps li::before { content: counter(step); display: block; margin-bottom: .5rem; font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--link); }
+@media (min-width: 1001px) { .cards.uneven { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.text .offer { margin-top: 2rem; }
+.split .offer .sheet { margin: 0; }
+.offer .sheet tbody tr:first-child > *, .offer .bill tbody tr:first-child > * { border-top: 0; }
+.offer .bill { margin: 0; }
+.next .do { gap: .75rem 1.25rem; }
+.next h2 { max-width: 20ch; }
+.next p { font-size: 1.15rem; }
+/* drawings, made of text and boxes so that they follow the theme and the size */
+.text > :is(.pair, .flow, .spaces, .hour) { max-width: none; }
+.pair + :is(.steps, .cards, .cols, h3) { margin-top: 2.75rem; }
+.pair:has(> :only-child) { display: block; }
+.arrow { flex: none; width: 2.6rem; height: 1.4rem; background: var(--link); clip-path: polygon(0 38%, 62% 38%, 62% 0, 100% 50%, 62% 100%, 62% 62%, 0 62%); }
+.flow { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 2.25rem; }
+.node { flex: 1; padding: 1.4rem 1.5rem; border: 2px solid var(--line); border-radius: 18px; background: var(--bg); }
+.node b { display: block; font-size: 1.2rem; line-height: 1.2; }
+.node > span { display: block; margin-top: .5rem; }
+.node.main { flex: 1.25; padding: 1.9rem 1.75rem; border-color: var(--field); background: var(--field); color: #fff; box-shadow: 0 18px 50px rgb(6 40 34 / .22); }
+.chips { display: flex !important; flex-wrap: wrap; gap: .4rem; }
+.chips em, .path-to em { padding: .3rem .7rem; border-radius: 99px; background: var(--tint); font-style: normal; font-weight: 700; font-size: .95rem; }
+.bars3 u { display: block; height: .7rem; margin-top: .55rem; border-radius: 4px; }
+.path-to { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1.25rem !important; }
+.path-to .us { background: var(--field); color: #fff; }
+.path-to .arrow { width: 1.9rem; height: 1.1rem; }
+.spaces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; margin-top: 2.5rem; position: relative; }
+.spaces .one-app { grid-column: 1 / -1; margin: 0; padding: .8rem 1.25rem; border-radius: 18px 18px 0 0; background: rgb(255 255 255 / .16); font-weight: 700; max-width: none; }
+.space { position: relative; text-align: center; }
+.space::before { content: ""; position: absolute; inset: 0 -1.25rem auto 0; height: 9rem; background: rgb(255 255 255 / .07); }
+.space:last-child::before { right: 0; }
+.space > div { position: relative; box-sizing: border-box; height: 7rem; margin: 1rem 1rem 1rem; padding: 1.2rem .8rem; border-radius: 12px; background: var(--k); color: #06241e; }
+.space b, .space span { display: block; }
+.space b { font-size: 1.2rem; line-height: 1.2; }
+.space .arrow { display: block; margin: 1.6rem auto .9rem; background: var(--k); transform: rotate(90deg); }
+.space:nth-child(2) .arrow { width: 2.6rem; clip-path: polygon(44% 0, 56% 0, 56% 100%, 44% 100%); }
+.space p { margin: 0 auto; font-size: 1.3rem; font-weight: 800; }
+.space p span { font-size: 1rem; font-weight: 400; }
+.hour { --agent: light-dark(#cbd6d2, #40504b); display: grid; grid-template-columns: 7rem 1fr; gap: .7rem 1rem; align-items: center; margin-top: 2.25rem; }
+.hour div { position: relative; height: 3.4rem; border-radius: 9px; background: var(--tint); }
+.hour i { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; border-radius: 9px; color: #fff; font-style: normal; font-weight: 700; white-space: nowrap; }
+.mini { display: grid; grid-template-columns: auto 1fr; gap: .45rem .7rem; align-items: center; margin-bottom: 1.4rem; font-size: .85rem; color: var(--quiet); }
+.mini div { position: relative; height: 1.3rem; border-radius: 5px; background: var(--bg); overflow: hidden; }
+.mini i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.steps.list { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.steps.list li { position: relative; padding-left: 2.8rem; }
+.steps.list li::before { position: absolute; left: 0; top: .1rem; margin: 0; font-size: 2.2rem; }
+@media (max-width: 760px) {
+  .flow { flex-direction: column; align-items: stretch; gap: .9rem; }
+  .flow .arrow { align-self: center; transform: rotate(90deg); margin: .3rem 0; }
+  .spaces { gap: 0 .4rem; }
+  .space::before { right: -.4rem; height: 10.5rem; }
+  .space > div { height: 8.5rem; margin: 1rem .35rem; padding: .9rem .3rem; }
+  .space b { font-size: 1rem; } .space span, .space p span { font-size: .875rem; } .space p { padding: 0 .25rem; font-size: 1.05rem; }
+  .hour { grid-template-columns: minmax(0, 1fr); gap: .3rem; } .hour div + b { margin-top: .5rem; }
+  .hour i { font-size: .85rem; }
+}
+/* the policies' tables: on a phone, one block for each row */
+.rows { overflow-wrap: break-word; }
+@media (max-width: 700px) {
+  .rows, .rows tbody, .rows tr, .rows td { display: block; }
+  .rows { overflow-wrap: anywhere; }
+  .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rows tr { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .sheet.rows td { padding: 0; border: 0; }
+  .sheet.rows td + td { margin-top: .6rem; }
+  .rows td:first-child { font-weight: 700; }
+  .rows td + td::before { content: attr(data-label); display: block; font-size: .9rem; color: var(--quiet); }
+}
+/* the help center */
+.top .crumb a { color: #fff; }
+.help-search { display: flex; gap: .6rem; max-width: 40rem; margin-top: 1.75rem; }
+.help-search input { flex: 1; min-width: 0; height: 3.4rem; padding: 0 1.1rem; border: 1px solid var(--edge); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1.15rem; }
+.help-search input::placeholder { color: var(--quiet); opacity: 1; }
+.help-search .button { margin: 0; border-radius: 12px; }
+.tiles.thirds .tile { grid-column: span 4; background: var(--bg); }
+.thirds .tile h3 { font-size: 1.35rem; }
+.thirds .tile .app { height: 15rem; }
+.help-groups { columns: 20rem 3; column-gap: 3.5rem; margin-top: 2.25rem; }
+.help-groups > div { break-inside: avoid; padding-bottom: 2.25rem; }
+.help-groups h3 { font-size: 1.35rem; font-weight: 800; }
+.help-groups ul, .help-page aside ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.help-groups li, .help-page aside li { margin: 0; }
+.help-groups a, .help-page aside a { display: block; padding: .4rem 0; }
+.found { margin-top: 1.75rem; padding: 0; list-style: none; max-width: 44rem; }
+.stage #found-title { font-size: clamp(1.6rem, 3.6vw, 2.4rem); overflow-wrap: anywhere; }
+.found li { margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.found a { font-size: 1.25rem; font-weight: 700; }
+.found p { margin-top: .35rem; }
+.help-page { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.help-page > .in { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.help-page .text > p, .help-page .text li { font-size: 1.1rem; }
+.help-page.stage .text h2 { margin-top: 2.75rem; max-width: none; font-size: clamp(1.45rem, 2.6vw, 1.8rem); line-height: 1.15; }
+.help-page.stage .text > :first-child { margin-top: 0; }
+.help-page .text li { margin: .6rem 0; }
+.help-shot { max-width: 34rem !important; margin-top: 1.75rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage.help-page aside h2 { margin-top: 1.75rem; font-size: 1.15rem; letter-spacing: 0; line-height: 1.2; }
+.help-page aside .help-search { margin: 0; }
+.help-page aside .help-search input { height: 2.9rem; font-size: 1rem; }
+.help-page aside .help-search .button { display: none; }
+.help-page aside [aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
+@media (max-width: 1000px) { .help-page > .in { grid-template-columns: minmax(0, 1fr); } .help-page aside { max-width: 44rem; padding-top: 2rem; border-top: 1px solid var(--line); } }
+@media (max-width: 760px) { .tiles.thirds .tile { grid-column: 1 / -1; } .thirds .tile .app { height: auto; } }
+/* The chart of what can be read (connections.py). */
+.reads { width: 100%; margin-top: 2rem; border-collapse: collapse; font-size: 1rem; }
+.reads th, .reads td { padding: .8rem 1.25rem .8rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.reads thead th { border: 0; font-size: .9rem; color: var(--quiet); }
+.reads tbody th { width: 24%; }
+.reads tbody .group { width: auto; max-width: none; white-space: nowrap; padding-top: 2.5rem; border: 0; font-size: 1.35rem; }
+.reads small, .reads td > :is(span, a) { display: block; margin-top: .3rem; font-size: .92rem; font-weight: 400; }
+.reads small { color: var(--quiet); }
+.way::before { content: ''; display: inline-block; width: .7rem; height: .7rem; margin-right: .5rem; border: 2px solid var(--link); border-radius: 50%; }
+.way.auto::before, .way.connect::before { background: var(--link); }
+.way.hand::before { border-color: var(--quiet); border-style: dashed; }
+@media (max-width: 760px) {
+  .reads, .reads :is(tbody, tr, th, td) { display: block; width: auto; }
+  .reads [hidden] { display: none; }
+  .reads thead { display: none; }
+  .reads tr { padding: .9rem 0; border-top: 1px solid var(--line); }
+  .reads tbody th, .reads tbody td { width: auto; padding: .2rem 0; border: 0; }
+}
+</style>
+</head>
+<body>
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><nav class="in" aria-label="Main">
+  <a class="name" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M46.3 7.2L45.1 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.8 46.3L54.7 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 46.3L9.3 45.1" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 7.2L18.9 9.3" fill="none" stroke="var(--field)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 29.6L57.8 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><path d="M26.5 29.6L6.2 31.1" fill="none" stroke="#58c2ae" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(34.1 38.5) rotate(-7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><g transform="translate(29.9 38.5) rotate(7.7)"><rect x="-1.85" y="0" width="3.7" height="20.3" rx="1" fill="#58c2ae"/></g><path d="M37 28.2L54.1 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><path d="M27 28.2L9.9 18.7" fill="none" stroke="var(--field)" stroke-width="4.2" stroke-linecap="round"/><g transform="translate(36.2 37.5) rotate(-33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><g transform="translate(27.8 37.5) rotate(33.1)"><rect x="-2.15" y="0" width="4.3" height="20.9" rx="1" fill="var(--field)"/></g><path d="M32 12.5V8.5" fill="none" stroke="var(--field)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="7.9" r="2.1" fill="#58c2ae"/><rect x="24.5" y="11.3" width="15" height="11" rx="3.2" fill="var(--field)"/><circle cx="28.8" cy="16.8" r="1.9" fill="#fff"/><circle cx="35.2" cy="16.8" r="1.9" fill="#fff"/><rect x="29.8" y="21.5" width="4.4" height="4" rx="0" fill="var(--field)"/><path d="M27.3 24.3h9.4a3 3 0 0 1 3 3.1L38.9 39a2.6 2.6 0 0 1-2.6 2.4h-8.6a2.6 2.6 0 0 1-2.6-2.4L24.3 27.4a3 3 0 0 1 3-3.1z" fill="var(--field)" fill-rule="evenodd"/></svg>Clanktime</a>
+  <span class="soon">Coming soon</span><a class="go" href="mailto:support@clanktime.com?subject=Tell%20me%20when%20Clanktime%20is%20ready" title="Opens your email app">Ask for launch news</a>
+</nav></div>
+<header class="band top short"><div class="in">
+  <p class="crumb">Policies</p>
+  <h1>Privacy policy</h1>
+  <p>What the app and this website do with your data.</p>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="band"><div class="in text">
+<p>Effective December 30, 2026</p>
+<p>Clanktime keeps your work history on your own computer. We do not back it up and have no copy to restore. Free and Pro need no Clanktime account, and the app does not send your activity, hours, clients or invoices to us.</p>
+<p>Services and AI apps that you connect receive what this policy describes below. What we receive ourselves, such as your license key, is listed under “What we receive”.</p>
+<p>Clanktime is made by mPulse Design, LLC (“we”, “us”). This policy covers the Clanktime app for Mac, Windows and Linux, the website clanktime.com, buying Clanktime Pro, and writing to us. For any question about it, write to <a href="mailto:support@clanktime.com">support@clanktime.com</a>.</p>
+<h2 id="what-the-app-reads-and-saves">What the app reads and saves</h2>
+<p>The app reads records that your tools already keep, to work out when you worked and for whom. It does not watch your screen, your keystrokes or your other apps. AI coding tools are found by themselves on your computer, and so is the Git history of the folders you used them in. Every other source is read only after you connect it, or choose a file from it yourself.</p>
+<table class="sheet rows" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Source</th><th scope="col" role="columnheader">What the app reads</th><th scope="col" role="columnheader">What it saves on your computer</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell" data-label="Source">Claude Code, Codex, OpenCode and GitHub Copilot</td><td role="cell" data-label="What the app reads">Their session files on your computer, including the text of prompts, to tell your prompts from automatic messages</td><td role="cell" data-label="What it saves on your computer">When you and the tool were active, the project and its folder, session titles, the model, how many tokens it used, git branches, and links to pull requests, and for a message that reached it from a Claude project, its ID and when it was sent</td></tr><tr role="row"><td role="cell" data-label="Source">Chats with Claude and ChatGPT, only if you import them</td><td role="cell" data-label="What the app reads">The lists of chats in the file you downloaded and chose, including the text of whole conversations, to find the prompts you sent</td><td role="cell" data-label="What it saves on your computer">When you sent each prompt, the ID and title of the chat, the ID of its project, and the model. A title that is only the start of a prompt is left out</td></tr><tr role="row"><td role="cell" data-label="Source">Hours from another time tracker, only if you import them</td><td role="cell" data-label="What the app reads">The file you downloaded from Toggl Track, Harvest, Clockify or another tracker and chose: each entry’s day, times or length, description, client and project, and whose hours it is if the file holds several people’s</td><td role="cell" data-label="What it saves on your computer">For your own entries: the day, the times or the length, the description, the client and project as the file names them, the name of the tracker and the client you picked. Other people’s entries are not saved</td></tr><tr role="row"><td role="cell" data-label="Source">Git</td><td role="cell" data-label="What the app reads">The commits in the repositories that your AI coding sessions ran in, and in any that you add in settings, on every branch. For each commit in the dates it looks at, it reads the author’s name and email address, the dates and the message, to pick out your own. It also reads your name and email address from Git’s settings</td><td role="cell" data-label="What it saves on your computer">The titles of your commits, on days that you lock</td></tr><tr role="row"><td role="cell" data-label="Source">Slack, only in early versions, up to 0.8.0</td><td role="cell" data-label="What the app reads">Your own messages, found by searching, and the usernames of people you message. Later versions make no calls to Slack</td><td role="cell" data-label="What it saves on your computer">When and where you sent each one: the workspace, and the channel or the usernames of the people in a direct message, and the message’s ID. What an older version read stays on your computer after you update</td></tr><tr role="row"><td role="cell" data-label="Source">Other apps, through an AI app you connect</td><td role="cell" data-label="What the app reads">Nothing. Clanktime does not connect to them. Your AI app reads them with its own access and sends Clanktime times and places (see “AI apps you connect” below)</td><td role="cell" data-label="What it saves on your computer">For each moment: its time, the name of the app, a place of up to 80 characters, such as a channel, a project or, for a direct message, a person’s name, and the client it matched. For each app, up to when it was read</td></tr><tr role="row"><td role="cell" data-label="Source">Google Calendar, Meet and Gmail</td><td role="cell" data-label="What the app reads">See “Google data” below</td><td role="cell" data-label="What it saves on your computer">See “Google data” below</td></tr><tr role="row"><td role="cell" data-label="Source">Outlook calendar and email</td><td role="cell" data-label="What the app reads">See “Microsoft data” below</td><td role="cell" data-label="What it saves on your computer">See “Microsoft data” below</td></tr><tr role="row"><td role="cell" data-label="Source">Fireflies</td><td role="cell" data-label="What the app reads">The title, date, length and calendar event of each recording</td><td role="cell" data-label="What it saves on your computer">The same</td></tr><tr role="row"><td role="cell" data-label="Source">Granola</td><td role="cell" data-label="What the app reads">Your notes and their transcripts, to work out how long a meeting took</td><td role="cell" data-label="What it saves on your computer">The title, start, length and calendar event</td></tr><tr role="row"><td role="cell" data-label="Source">GitHub</td><td role="cell" data-label="What the app reads">Your username, pull requests you opened or reviewed, when you reviewed them, and which accounts you let the app read</td><td role="cell" data-label="What it saves on your computer">The repository, number, title and dates of each pull request, and when you reviewed it</td></tr></tbody></table>
+<p>Some of these services send more than the app needs, such as a Granola transcript or the description of a pull request. The app drops those parts as soon as it has read the answer. <strong>It never saves the text of your prompts, messages or email, or what was said in a meeting.</strong></p>
+<p>Titles are saved, and a title can repeat some of that. The title of an AI session or chat is often a short summary of what you asked, written by the tool, and the title of a meeting can name the people in it. A place that a connected AI app sends is saved as that app wrote it.</p>
+<p>Claude and ChatGPT do not let the app connect to a personal account, so you download your chats from them and choose the file in the app. The app reads the file on your computer and keeps no copy of it. The file itself stays where you saved it, with your whole conversations in it, until you delete it.</p>
+<p>The app also saves what you enter yourself: clients, rates, budgets, time you add or remove, descriptions, settings, invoices with the business and payment details you put on them, what you pay for AI tools, single charges with their date, amount and description, whether you typed them or an AI app handed them over, and your license key. It also keeps a record of each time it read a source: when, how many new items it found, and the error message if it failed, which can name the account or file it was reading. For changes to your time it keeps a history as well: who made, changed or undid each one, you or a connected AI app, and when, with the client, times and description. Undoing a change does not remove it from that history. The app also keeps the names of the AI apps that used it, when each was last seen, and whether you let it change time.</p>
+<p>The app keeps a summary of your work for a client once you save it. It writes one from your titles and descriptions by fixed rules, without AI, or a connected AI app writes one when you ask it to. It also keeps the logo, color and texts that you choose for your invoices, and each invoice keeps its own copy of them.</p>
+<p>You can have the app ignore a project, channel, meeting, chat or account. Ignored work counts nowhere in your hours. The app still reads it and keeps it on your computer, so that you can bring it back.</p>
+<p><strong>To-dos and free time.</strong> The app keeps the to-dos you type, with the client if you pick one. To offer them when you have time, it works out on your computer when you are usually free, from the hours it already has. It also keeps the rest of today’s meetings, with their titles and times, to notice when one is canceled, and when it offered you your to-dos and whether you said not now. Notices about free time are off until you turn them on. With them on, a second scheduled job runs every 10 minutes while you are signed in to your computer, and reads only your calendar and your AI coding tools. No AI is used for this, and a company that you send hours to never gets your to-dos.</p>
+<h2 id="google-data">Google data</h2>
+<p>You choose which Google accounts to connect. For Calendar, Meet and, if you turn it on, Gmail, you sign in through Clanktime’s own registration with Google. If you prefer, you sign in through a Google project of your own or your company’s: you give the app its client file, and the app keeps it with your other sign-ins. The app asks only for permission to read, so it cannot change anything in them. When you sign in, a box asks whether to count your email too. It can start ticked, and Google then asks you about each permission on its own page.</p>
+<table class="sheet rows" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Permission</th><th scope="col" role="columnheader">What the app reads</th><th scope="col" role="columnheader">What it saves on your computer</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell" data-label="Permission">Your email address, your Google account ID and, for a work or school account, your organization’s domain</td><td role="cell" data-label="What the app reads">All of them when you sign in: the address to check that the right account signed in, the ID to recognize you in Meet calls, and the domain to tell which organization the account belongs to</td><td role="cell" data-label="What it saves on your computer">The address and the domain. The ID only if you allow Meet</td></tr><tr role="row"><td role="cell" data-label="Permission">Calendar events</td><td role="cell" data-label="What the app reads">Events in the calendars you choose: the title, times and Meet link of each, what kind of event it is, whether it is marked free or canceled, whether you accepted, and whether anyone else is invited. The app asks Google to leave out the rest, such as descriptions and places. About the guests it gets only how each replied and whether it is a room, not who they are</td><td role="cell" data-label="What it saves on your computer">The title, times, calendar and event ID, also for events that do not count because you declined them, were marked free or had nobody else in them. Guests and descriptions are not saved</td></tr><tr role="row"><td role="cell" data-label="Permission">Google Meet</td><td role="cell" data-label="What the app reads">Calls that you organized, and who joined</td><td role="cell" data-label="What it saves on your computer">When you joined and left. A call with no calendar event is titled with the names of people in it, such as “Call with Ann”</td></tr><tr role="row"><td role="cell" data-label="Permission">Gmail, only if you turn it on</td><td role="cell" data-label="What the app reads">The date, labels, From, To and Cc of each email, and whether it is a reply. The permission that Google asks you for covers every header of your email, subjects included, but not its text. The app asks Google only for what is listed here</td><td role="cell" data-label="What it saves on your computer">Your own address, the email’s ID at Google, the date, the other side’s domain, such as example.com, and whether you sent, answered or opened it, and the names of the labels you made in Gmail. Subjects and other people’s addresses are not saved</td></tr></tbody></table>
+<p>The app uses this data only to show you your hours, meetings, activity, counts and related work, and when you have time for a to-do, to fill in the downloads and invoices you make, and to answer an AI app that you connect, if you turn that on.</p>
+<ul><li><p>We do not receive it, so nobody at mPulse Design can read it unless you send it to us yourself.</p></li><li><p>We do not sell it, use it for advertising, or use it to decide on credit or loans.</p></li><li><p>We do not use it to develop, improve or train AI or machine learning models.</p></li><li><p>It leaves your computer only if you send it somewhere yourself, such as a timesheet to a client, if you turn on sync and it is part of a locked day, an invoice, a description or a summary (see “Sync between your computers” below), or if you let an AI app that you connected look it up (see “AI apps you connect” below).</p></li></ul>
+<p>Clanktime’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2 id="microsoft-data">Microsoft data</h2>
+<p>You choose which Microsoft accounts to connect. You sign in on Microsoft’s own page, and the app asks only for permission to read, so it cannot change anything in them. Your company’s administrator may have to approve this first.</p>
+<ul><li><p><strong>Your account:</strong> the app reads your name and email address at Microsoft. It saves the address.</p></li><li><p><strong>Outlook calendar:</strong> the app reads the title and times of each event in your own calendar, whether it is marked free or canceled, whether you accepted, and who organized it and is invited. It uses the last only to tell a meeting from time you blocked for yourself. It saves the event’s ID, title and times, and why a meeting does not count. It does not save who was invited, and does not ask for descriptions or places.</p></li><li><p><strong>Outlook email, only if you turn it on:</strong> the app reads the date, folder and categories of each email, who it is from, to and copied to, and whether it was a reply and was opened. Microsoft’s permission also covers subjects, which the app does not ask for, and does not cover the text. It saves your own address, the email’s ID, the date, the other side’s domain, whether you sent, answered or opened it, and its categories.</p></li></ul>
+<p>Time on email from Outlook is not sent to a company that you send hours to.</p>
+<h2 id="where-the-app-connects">Where the app connects</h2>
+<p>The app connects directly from your computer to the services you connect: Google, Microsoft, Fireflies, Granola and GitHub. It sends them your sign-in and what it is asking for, such as a range of dates. Their own privacy policies cover what they do with that. For Google it signs in through Clanktime’s registration, or through your own Google project if you gave it a client file. Either way what the app reads goes from Google to your computer, not to us. For its own registration, Google shows us how many people signed in and how many requests the app makes, but not what is in your account.</p>
+<p>Importing chats sends nothing to Claude or ChatGPT. If your first download from Claude is only a list of links, the app shows those links, and your browser downloads the file.</p>
+<p>Importing hours from another time tracker sends nothing to that tracker. The app reads the file on your computer and keeps no copy of it.</p>
+<p>Saving invoices as a file for QuickBooks or Xero sends nothing to them. You import the file there yourself.</p>
+<p>It also asks GitHub whether there is a newer version when you open it, about once a day while it stays open, and when you press the button to check. If you install an update, it downloads the update from GitHub. As with any website, GitHub sees your internet address. The app adds nothing about you or your work to these requests.</p>
+<p>If you have a Pro subscription, the app gets your next license key from our license service by itself, and checks there whether your subscription was canceled. It asks when it starts, about once a day while it is open, and when you open Settings. From three days before your key’s last day it asks up to four times a day, and it stops 60 days after that day. If it cannot get an answer, it tries again about every hour. It also asks when you press the button to check again, or paste a subscription key that has ended. It sends your license key and nothing about your work, and the service sees your internet address. The key holds your license number, plan, email address and last day, so the service can tell whose subscription it is. License keys that are not for a subscription never go online.</p>
+<p>The app has no analytics, advertising or automatic crash reports.</p>
+<p><strong>Crash reports.</strong> When something in the app breaks, it asks whether you want to send us a report, and shows you all of it first. Nothing is sent unless you press Send report. A report says what kind of error it was, where in Clanktime’s code it happened, the app’s version, your computer’s system and its version, and the page you were on. The app leaves out any error text that is not its own, because such a text could hold a name or a file. You can add a note. To be able to ask after the app has stopped, it keeps the technical details in a file on your computer, and deletes that file once you answer.</p>
+<h2 id="sync-between-your-computers">Sync between your computers</h2>
+<p>If you have Pro, you can keep the same hours on several of your computers. This is off until you turn it on in Settings. The app then puts files in a folder you choose, such as one in iCloud Drive or Dropbox, and your other computers read them there. The files are encrypted on your computer with a key made from your sync code. The company behind the cloud drive can see that the files are there, how large they are and when they changed, but not what is in them, and its own privacy policy applies. We do not get the files or the code.</p>
+<p>The files hold your clients, rates and counting rules, your hours and what they are worked out from, AI costs, to-dos, descriptions, summaries, locked days and invoices. They do not hold your sign-ins or a company’s space. What the app reads from Google or Microsoft stays on the computer that read it, with one exception: locked days, invoices, descriptions and summaries can contain titles and times of meetings, and those do sync.</p>
+<p>Turning sync off leaves your hours on each computer. You can delete the shared files at the same time. If you do not, they stay in the folder until you delete them, also after Delete everything.</p>
+<h2 id="notes-from-an-ai">Notes from an AI</h2>
+<p>The Trends page can write a prompt for you to paste into an AI of your choice. It holds totals such as your hours by client and when you usually start. Client names are left out unless you add them. The app only shows you the text. If you paste it into an AI, that company’s privacy policy applies.</p>
+<h2 id="ai-apps-you-connect">AI apps you connect</h2>
+<p>You can connect an AI app on your computer, such as Claude Code, so that it can answer questions about your work. This is off until you press Connect in Clanktime, or add Clanktime in that app yourself. Connecting adds Clanktime to that app’s settings file and changes nothing else there, and it leaves a copy of the file as it was beside it, with a name that ends in .before-clanktime. A connected AI app can look things up in Clanktime. It can also add, correct and remove time and run the timer, once you allow that app on the Ask your AI page. Without that, it can still send Clanktime three things: activity from other apps, single charges for AI tools, which wait until you accept them, and a summary that you asked it to write. Clanktime tells apps apart by the name each gives itself, which is no proof of what it is. It tells the AI app to change time only when you ask, but the AI app decides, and Clanktime cannot check that you asked. The Day page lists each of those changes under “Changed by hand”, with the app that made it, where you can undo it. An AI app cannot change settings, rates, locked days or invoices.</p>
+<p>What it looks up is sent to that app, such as Claude or ChatGPT, and usually on to its AI provider, such as Anthropic or OpenAI, whose privacy policy applies. It can include your hours, rates, amounts and budgets, what you want an hour to bring in and what each client brings in, what your AI tools used and cost, client names, your descriptions, patterns such as when you usually start and finish, the names of projects, channels, people you message and other places where an AI app logged activity, and the titles of meetings, AI sessions, imported chats, commits and pull requests. A meeting title can come from Google Calendar, Outlook or Meet. Email is included only as time and when it was, without addresses, domains or subjects. AI apps get Google and Microsoft data only if you turn that on, on the Ask your AI page, and you can turn it off again there. With it off, their answers are worked out as if nothing had been read from Google Calendar, Meet, Gmail or Outlook, whether Clanktime read it or an AI app handed it over, though a description that you typed yourself can still name a meeting. We receive none of it. To stop, press Disconnect in Clanktime or remove it in the AI app. Disconnecting, or undoing a change, does not take back what the AI app already looked up.</p>
+<p><strong>Activity from other apps.</strong> A connected AI app can also log when you were active in other apps that it can already read for you, such as a chat, ticket or customer system. It does this when you ask it to. Clanktime gives you a message to paste into your AI app, which then sets up a run on your computer, once a day, every 3 hours or every hour, as you choose. A Read now button opens your AI app with such a message typed in, and nothing is read until you send it. Clanktime starts a read itself only if you chose that, as “Runs that Clanktime starts” below describes. Clanktime does not connect to those apps and makes no calls to them. Your AI app reads them, so its AI provider sees what it reads there, and that provider’s rules and the other app’s rules apply. For each moment the AI app sends Clanktime only a time and a place, as the table at the top lists. That needs no permission to change time, because it only adds activity. Clanktime tells it never to send what was written, but it cannot check what an AI app puts in the place. Clanktime tells it to leave out private channels, group chats and direct messages unless you tick the box for them. Connections lists the latest moments of each app, and you can remove one, or everything from an app. To stop the reading itself, delete or change the scheduled task in your AI app. Days that you locked keep their hours.</p>
+<p><strong>Runs that Clanktime starts.</strong> These are off until you turn them on. On the Ask your AI page you can choose to have answers shown inside Clanktime, with your own Claude Code or Codex. Clanktime then starts that program on your computer itself, signed in as you, when you ask a question in the app or have it write a summary. The program gets your question, and for a follow-up the earlier questions and answers. It sends them, and what it looks up in Clanktime, to its AI provider, as when you ask it yourself. For these runs it gets only Clanktime’s own tools for looking things up and for saving a summary, not your other connections or your files. Each run counts toward your own plan with that provider. Clanktime holds no sign-in for an AI app.</p>
+<p>With Claude Code chosen, Read now also runs in the background for the apps that Claude Code can read that way. Claude Code then reads those apps through the connections of your own Claude account. Clanktime allows it only their tools for reading, and the one for private conversations only if you ticked that box. On Connections you can also have Clanktime start such a read on a schedule of its own, in place of the task in your AI app. It then starts runs without asking each time, while Clanktime is open.</p>
+<p><strong>Claude projects.</strong> A card on Connections gives you a message to paste into a project in the Claude app. Claude then sets up a daily task of its own, which reads when you wrote in your projects and sends Clanktime the times, with the project’s name as the place. Claude gives such a task a web address and a key that start it. If you paste them into Clanktime, pressing Update timesheet starts the task, and if you pick a pace, Clanktime also starts it by itself while it is open. To start it, Clanktime sends the key and the time of the last count to that address at Anthropic, and to nowhere else. The key is kept in your computer’s password store until you remove it on that card.</p>
+<h2 id="quickbooks-if-you-connect-it">QuickBooks, if you connect it</h2>
+<p>This section applies only if your version of the app offers the QuickBooks connection.</p>
+<p>You can connect QuickBooks Online, so that the app creates your invoices there. Nothing goes to QuickBooks until you connect it. Clanktime is made by us and not by Intuit, and it does not handle your QuickBooks data on Intuit’s behalf.</p>
+<ul><li><p><strong>What the app reads:</strong> your company’s name, country, currency and tax settings, and your customers, products and tax codes. QuickBooks sends whole records, such as a customer’s contact details, and the app does not save them. The permission that QuickBooks asks you for covers all of its accounting data, but the app reads nothing else. It uses what it reads only to prepare and create the invoices you choose. None of it goes to a connected AI app, to a company’s workspace or to us.</p></li><li><p><strong>What it sends to QuickBooks:</strong> only for the invoices you choose, the customer, dates, number, lines with hours, rates and amounts, currency, tax choice, notes and how to pay. If you add a customer from the app, it also sends the name and address on the invoice. These go straight from your computer to QuickBooks, whose own privacy policy applies.</p></li><li><p><strong>What it saves on your computer:</strong> your sign-in and the company’s ID in the same place as your other sign-ins. In the app’s own files, which it does not encrypt: the QuickBooks IDs of the product, tax codes and customers you chose, and the ID, number, total, link and time of each invoice it created.</p></li><li><p><strong>What passes through us:</strong> signing in, renewing the sign-in when you start to use the connection and about once an hour while you keep using it, and disconnecting go through our license service, because QuickBooks gives us a secret key for this, which has to stay on our server and out of the app. The service handles your sign-in and company ID for that moment and does not store or log them. Your invoices and customers never go through it. The companies that host the service, DigitalOcean and Cloudflare, may record the address that QuickBooks sends you back to, which holds a one-time code and the company ID.</p></li></ul>
+<p>Disconnecting deletes the sign-in from your computer and asks QuickBooks to end the permission. If QuickBooks cannot be reached, the app tells you to remove Clanktime in QuickBooks yourself. Invoices that were created there stay there. The app also deletes the company’s ID and the IDs of the product, tax codes and customers you chose. What it saved about each created invoice stays, unless you tick the box to forget that too. Then the app keeps only a mark that the invoice went to QuickBooks, so that a file you save for QuickBooks leaves it out. Delete everything in Settings disconnects QuickBooks in the same way before it deletes the rest.</p>
+<h2 id="how-your-data-is-protected">How your data is protected</h2>
+<ul><li><p>Sign-ins and keys for connected services are kept in the Mac Keychain, the Windows Credential Manager or, on Linux, your desktop’s keyring.</p></li><li><p>Connections to those services are encrypted.</p></li><li><p>The app’s page is served only to your own computer.</p></li><li><p>An update is installed only if it carries our signature.</p></li></ul>
+<p>Your hours, settings and license key are ordinary files on your computer, and the app does not encrypt them. Anyone who can open your files can read them, so protect your computer with a password and turn on disk encryption. Your own backups, or an employer that manages your computer, may also copy these files.</p>
+<h2 id="how-long-the-app-keeps-data-and-how-to-delete-it">How long the app keeps data, and how to delete it</h2>
+<p>The data stays on your computer until you delete it. We hold no copy, so we cannot delete or restore it for you.</p>
+<ul><li><p><strong>Disconnect a service:</strong> open Connections in the app and choose Disconnect. This deletes the saved sign-in. Hours already read stay, except that disconnecting GitHub also deletes the pull requests it read. When you disconnect Google or Outlook, you can tick a box to also delete the meetings, calls and email that were read through that account. Days that you locked, invoices and what you typed yourself stay, and so do hours that a company already has.</p></li><li><p><strong>Remove imported chats:</strong> open Connections and choose Remove beside Claude or ChatGPT. Days that you locked keep their hours.</p></li><li><p><strong>Remove hours you imported from another time tracker:</strong> open Connections and choose Remove beside it. Days that you locked keep their hours.</p></li><li><p><strong>Days that you locked:</strong> locking saves those days whole, so that what you billed does not change later. The saved copy holds the hours and rates, each meeting’s title, times and calendar, and the time, place and title of each piece of work that the app had saved. Disconnecting a service or choosing Remove does not change it, and it stays in the app’s file after you unlock the days. Delete everything, in Settings, removes it.</p></li><li><p><strong>Withdraw permission:</strong> also remove Clanktime in your account with that service. For Google, use <a href="https://myaccount.google.com/connections">your Google Account’s connections</a>. For GitHub, open Settings, then Applications, and revoke Clanktime under Authorized GitHub Apps, and uninstall it under Installed GitHub Apps. For Fireflies, Granola or a GitHub token, delete the key or token there. If an older version of Clanktime read Slack, delete the app that you made at Slack, and press “Delete the old sign-in” on Connections to remove its token from your computer.</p><p>For Google, the connection is listed under Clanktime, or under the name of your own Google project if you used a client file. Turning Gmail off in Clanktime stops the reading but leaves Google’s permission for it in place, until you remove it there.</p><p>For Microsoft, remove Clanktime at <a href="https://myapps.microsoft.com/">My Apps</a> for a work or school account, or under <a href="https://account.live.com/consent/Manage">apps and services you’ve given access</a> for a personal one.</p></li><li><p><strong>Delete everything on your computer:</strong> open Settings and choose Delete everything. It deletes your hours, meetings, invoices, clients, rates and settings, the app’s logs and the reports it wrote, your saved sign-ins and license key, the nightly update and the job for free-time notices, and Clanktime’s entry in the settings of your AI apps, with the copies it made of those settings. It leaves the app itself, files you downloaded, and what your AI coding tools keep themselves. It does not end a subscription, and it does not take back the permission that Google, Microsoft or GitHub lists for Clanktime, which you remove as described above. A scheduled run that you set up in an AI app for activity from other apps stays as well, until you delete that task in the AI app. To do the same by hand, turn off nightly updates in Settings and notices about free time, and disconnect your accounts and your AI apps. Then delete the app and these folders:</p><ul><li><p>Mac: <code>~/Library/Application Support/timekeeper</code> and <code>~/Library/Logs/timekeeper</code>, and the file <code>~/Library/Preferences/com.clanktime.app.plist</code>, which holds the zoom of the app’s window</p></li><li><p>Windows: <code>%LocalAppData%\timekeeper</code> and <code>%AppData%\timekeeper</code></p></li><li><p>Linux: <code>~/.config/clanktime</code>. To remove the app there, run <code>clanktime uninstall</code>, which leaves this folder, and your sign-ins in the keyring. The nightly update’s messages stay in your systemd journal, which Clanktime does not delete</p></li></ul></li></ul>
+<p>Three things are outside those folders. Sign-ins that you did not disconnect stay in your computer’s password store, under the name <code>timekeeper</code> (<code>clanktime</code> on Linux). Connecting an AI app left a copy of that app’s settings file beside it, with a name that ends in <code>.before-clanktime</code>. And if you delete the app without turning off nightly updates, the scheduled job stays: on a Mac the file <code>~/Library/LaunchAgents/com.timekeeper.collect.plist</code>, on Windows the task “Timekeeper Collect” in Task Scheduler, and on Linux the timer <code>clanktime-collect</code> of your own systemd. If notices about free time were on, their job stays in the same way: on a Mac the file com.clanktime.free-time.plist in the same folder, on Windows the task “Clanktime Free Time”, and on Linux the timer clanktime-free-time.</p>
+<p>Timekeeper is the app’s old name. If you used the app’s terminal command to write reports, delete the <code>timekeeper-reports</code> folder in your home folder too (on Linux it is called clanktime-reports), and any files you downloaded or printed.</p>
+<h2 id="what-we-receive">What we receive</h2>
+<table class="sheet rows" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">When</th><th scope="col" role="columnheader">What we receive</th><th scope="col" role="columnheader">Why</th><th scope="col" role="columnheader">How long we keep it</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell" data-label="When">You write to us</td><td role="cell" data-label="What we receive">Your email address, and whatever you write or attach</td><td role="cell" data-label="Why">To answer you and fix problems</td><td role="cell" data-label="How long we keep it">Up to 2 years after the last message</td></tr><tr role="row"><td role="cell" data-label="When">You use “Send feedback” in the app or on the website</td><td role="cell" data-label="What we receive">What you write, whether it is a bug, an idea or a question, and your email address if you give it. From the app also its version, your computer’s system and its version, and the name of the page you were on. The app adds no hours, amounts, client names or sign-ins. Our license service passes it on and sees your internet address</td><td role="cell" data-label="Why">To fix problems, improve Clanktime and answer you, and to keep the service from being flooded</td><td role="cell" data-label="How long we keep it">Up to 2 years after the last message. The license service does not store or log it, but its hosts keep logs as in the row about renewing Pro</td></tr><tr role="row"><td role="cell" data-label="When">You send a crash report from the app</td><td role="cell" data-label="What we receive">What the app shows you before you send it, and your note if you add one. Our license service passes it on and sees your internet address</td><td role="cell" data-label="Why">To fix what broke</td><td role="cell" data-label="How long we keep it">Up to 2 years. The license service does not store or log it, but its hosts keep logs as in the row about renewing Pro</td></tr><tr role="row"><td role="cell" data-label="When">You buy Clanktime Pro</td><td role="cell" data-label="What we receive">From Paddle: your name, email address, country, what you bought, and payments and refunds. We never receive your full card number</td><td role="cell" data-label="Why">To make and send your license key, remind you before a yearly renewal, end your subscription after a refund, help you, and keep our accounts</td><td role="cell" data-label="How long we keep it">As long as tax and accounting law requires, usually 7 years</td></tr><tr role="row"><td role="cell" data-label="When">The app checks or renews your Pro subscription</td><td role="cell" data-label="What we receive">Your license key and internet address. The key holds your license number, plan, email address and end date. We use the number to look up your subscription and email address at Paddle</td><td role="cell" data-label="Why">To send your next key, and to keep the service secure</td><td role="cell" data-label="How long we keep it">The service does not store or log your license key. Its hosts, DigitalOcean and Cloudflare, keep logs that can hold your internet address, for as long as their own policies say</td></tr><tr role="row"><td role="cell" data-label="When">You open the page that shows your key after you pay, or the link to manage your subscription</td><td role="cell" data-label="What we receive">The number of your purchase, which is in that page’s address, and your internet address. We use the number to look up the purchase at Paddle. The manage link sends you on to Paddle</td><td role="cell" data-label="Why">To show you your license key, and to take you to your subscription at Paddle</td><td role="cell" data-label="How long we keep it">The service stores neither. The page shows the key for 24 hours after you pay, and its address stays in your browser’s history. Its hosts keep logs as in the row above</td></tr><tr role="row"><td role="cell" data-label="When">You connect QuickBooks, if your version of the app offers it</td><td role="cell" data-label="What we receive">Your QuickBooks sign-in and company ID, which pass through our license service, and your internet address</td><td role="cell" data-label="Why">To connect the app, keep it connected and disconnect it</td><td role="cell" data-label="How long we keep it">The service does not store or log your sign-in or company ID. Its hosts, DigitalOcean and Cloudflare, keep logs that can hold your internet address and the address that QuickBooks sends you back to, for as long as their own policies say</td></tr><tr role="row"><td role="cell" data-label="When">You visit clanktime.com</td><td role="cell" data-label="What we receive">We receive nothing ourselves. The site is hosted by DigitalOcean and Cloudflare, which keep logs that can hold visitors’ internet addresses</td><td role="cell" data-label="Why">To run the site safely</td><td role="cell" data-label="How long we keep it">For as long as their own policies say</td></tr></tbody></table>
+<p>Your license key contains your license number, plan, email address and end date. The app checks it on your computer. For a subscription, it sends us the key, to get your next key and to see whether it was canceled. The license service holds the internet address of each request in memory, to limit how often one address can ask, and does not write it to a log.</p>
+<p>Please do not send us your hours, client names or other confidential details unless we need them to solve your problem.</p>
+<p>The website has no analytics or advertising cookies.</p>
+<p>Starting a purchase on the pricing page loads Paddle’s checkout. From then on Paddle receives what you enter and your internet address, and may set its own cookies. It is the only outside code on the website, and it loads only when you start a purchase. The website and the pages of our license service, which show your key and pass you on to Paddle, are served through Cloudflare, which sets a security cookie that lasts 30 minutes. The website does not track you across other sites, so it does nothing different when your browser sends a “Do Not Track” signal.</p>
+<h2 id="who-we-share-it-with">Who we share it with</h2>
+<p>We do not sell personal data or share it for advertising. We share what is listed under “What we receive” only with:</p>
+<ul><li><p>Paddle, which sells Clanktime Pro, takes the payment, and handles tax and refunds under <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a></p></li><li><p>Resend, which emails you your first license key and the reminder before a yearly renewal, and so receives your email address, the key, and the day and price of that renewal. It also carries what you send us with “Send feedback” or in a crash report</p></li><li><p>The companies that run our email, website, license service and accounting for us, among them DigitalOcean and Cloudflare for the license service and the website</p></li><li><p>Authorities, when the law requires it, or others when we need to protect someone’s rights or safety</p></li><li><p>A new owner, if Clanktime or mPulse Design is sold. We would tell you first where we can. This policy would still apply to what we hold about you</p></li></ul>
+<h2 id="your-rights">Your rights</h2>
+<p>Depending on where you live, you may have the right to see, correct, move or delete the personal data we hold about you, to object to how we use it or limit it, and to withdraw consent. Write to <a href="mailto:support@clanktime.com">support@clanktime.com</a>, and we will answer within one month, or sooner where your law requires it. We may ask you to show that the data is yours, for example by writing from the address you bought with or wrote to us from. We will not treat you worse for asking.</p>
+<p>If you are in the European Economic Area, the United Kingdom or Switzerland: we use purchase and license details to carry out our agreement with you and to meet tax law. We use emails and the license service’s logs because we have a legitimate interest in answering you and keeping the service secure. We are in the United States, so what you send us is handled there. You can also complain to your local data protection authority. For the personal data listed under “What we receive”, mPulse Design, LLC is the controller.</p>
+<h2 id="other-peoples-data">Other people’s data</h2>
+<p>Your records can include other people, such as a colleague’s name in a meeting title. You decide what to connect and what to do with the result. If you use Clanktime with an employer’s or a client’s accounts, make sure that you are allowed to.</p>
+<h2 id="children">Children</h2>
+<p>Clanktime is for people who bill for their work. It is not meant for anyone under 18, and we do not knowingly collect data about children.</p>
+<h2 id="changes">Changes</h2>
+<p>We will post changes here with a new date. If the app starts to use your data in a new way, we will tell you in the app or its release notes before it does, and ask you where the law or a connected service requires it.</p>
+<h2 id="contact">Contact</h2>
+<p>mPulse Design, LLC</p>
+<p>PO Box 121, Hillsboro, Texas 76645</p>
+<p><a href="mailto:support@clanktime.com">support@clanktime.com</a></p>
+</div></section>
+
+</main>
+<footer class="band"><div class="in">
+  <p>Planck time is the shortest time that means anything in physics. Clanktime is the time you spend with the robots.</p>
+  <ul class="links small"><li><a href="/claude-code-time-tracking/">Free Claude Code hours calculator</a></li><li><a href="/how-to-bill-for-ai-coding/">How to bill for AI coding</a></li></ul>
+  <ul class="links small"><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/refunds/">Refund policy</a></li></ul>
+  <p class="small">Clanktime is independent. None of the services and apps it works with makes, sponsors or endorses it, and their names belong to them.</p>
+  <p class="small">© 2026 <a href="https://mpulsedesign.com/">mPulse Design, LLC</a></p>
+</div></footer>
+<script id="shared">
+{ // build.py puts this on every page
+  // Buttons that lead nowhere yet should not jump to the top either.
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-later]')) e.preventDefault(); });
+
+  // The menu on a phone
+  const list = document.getElementById('menu'), button = document.querySelector('nav button');
+  const open = (yes) => { list.classList.toggle('open', yes); button.setAttribute('aria-expanded', yes); };
+  if (button) {
+    button.onclick = () => open(!list.classList.contains('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && list.classList.contains('open')) { open(false); button.focus(); } });
+    document.addEventListener('click', (e) => { if (e.target.closest?.('#menu a') || !e.target.closest?.('nav')) open(false); });
+    document.querySelector('nav').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) open(false); });
+  }
+
+  // A video shows a large play button until it starts, and the browser's own controls after that
+  for (const film of document.querySelectorAll('.film')) {
+    const video = film.querySelector('video'), play = film.querySelector('.play');
+    if (!video) continue;
+    video.controls = false;
+    play.hidden = false;
+    play.onclick = () => { video.controls = true; play.hidden = true; video.focus(); video.play(); };
+  }
+
+  // Buttons that copy the text of the element they name
+  const said = document.createElement('p');
+  said.className = 'hide';
+  said.setAttribute('role', 'status');
+  document.body.append(said);
+  document.addEventListener('click', async (e) => {
+    const by = e.target.closest?.('[data-copy]');
+    if (!by) return;
+    const from = document.getElementById(by.dataset.copy), label = by.dataset.label ??= by.textContent;
+    try { await navigator.clipboard.writeText(from.innerText.trim()); by.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(from); by.textContent = 'Selected, now copy it'; }
+    said.textContent = by.textContent;
+    setTimeout(() => { by.textContent = label; said.textContent = ''; }, 2500);
+  });
+}
+</script>
+
+<!--/email_off-->
+</body>
+</html>
